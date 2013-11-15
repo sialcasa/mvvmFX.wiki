@@ -1,4 +1,3 @@
-### ListenerCleaner ###
 __de.saxsys.jfx.mvvm.utils.ListenerCleaner__
 
 This class is used for housekeeping of listeners. If you have an element which registers Listeners to a long living Property you have to remove the listener by hand when you want to throw the element away.
