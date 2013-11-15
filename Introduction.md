@@ -1,5 +1,5 @@
-#####Short overview#####
-You have 2 options to implement MVVM with JavaFX. It depents whether you want to use JavaFX-Properties in your model or not. 
+#Short overview#
+You have 2 options to implement MVVM with JavaFX. It depends whether you want to use JavaFX-Properties in your model or not. 
 
 If __no__, you should go for the first image.
 
@@ -10,12 +10,12 @@ If __yes__ go for the second image. If you use Properties in your model, you hav
 
 
 
-#####Further information#####
+#Further information#
 
 [Short description](http://msdn.microsoft.com/en-us/library/hh848246.aspx "Short Description")
 
 [Long description](http://msdn.microsoft.com/en-us/magazine/dd419663.aspx "Long Description")
 
-#The Framework#
-##How to implement##
+
+#How to implement#
 <img src="http://buildpath.de/mvvm/mvvm_steps.png" alt="Drawing" style="width: 500px;padding:50px;"/>
