@@ -1,4 +1,4 @@
-__MVVM__ is a WPF ( __.NET__ ) specific pattern. WPF and JavaFX does have parallels like Databinding and descriptive UI declaration (FXML/XAML). That is the reason I tried to adopt best practices of the development with WPF.
+__MVVM__ is a WPF ( __.NET__ ) specific pattern. WPF and JavaFX does have parallels like Databinding and descriptive UI declaration (FXML/XAML). That is the reason we tried to adopt best practices of the development with WPF.
 
 ###Short overview###
 You have 2 options to implement MVVM with JavaFX. It depends whether you want to use JavaFX-Properties in your model or not. 
