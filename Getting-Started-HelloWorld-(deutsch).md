@@ -1,4 +1,3 @@
-
 In dieser Anleitung wird eine einfache HalloWelt-Anwendung mit mvvmFX entwickelt. Benötigt werden:
 - Maven
 - Java in Version 7 oder 8
