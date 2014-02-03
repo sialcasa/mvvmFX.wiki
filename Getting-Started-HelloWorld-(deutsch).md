@@ -15,7 +15,7 @@ die Java-Version bestimmt. In diesem Beispiel Java 7.
         <modelVersion>4.0.0</modelVersion>
         <groupId>de.saxsys</groupId>
         <artifactId>mvvmfx-helloworld</artifactId>
-        <version>0.1.3-SNAPSHOT</version>
+        <version>0.1.3</version>
         <name>HelloWorld Example</name>
         
         <properties>
@@ -28,7 +28,7 @@ die Java-Version bestimmt. In diesem Beispiel Java 7.
             <dependency>
                 <groupId>de.saxsys</groupId>
                 <artifactId>mvvmFX</artifactId>
-                <version>0.1.3-SNAPSHOT</version>
+                <version>0.1.3</version>
             </dependency>
         </dependencies>
     
