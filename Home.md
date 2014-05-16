@@ -3,6 +3,9 @@ __mvvm(FX)__ is an application framework for implementing the [[MVVM|MVVM]] patt
 ####Tutorials####
 * [[Getting Started|getting-started]]
 
+#### Examples
+* [ColorPuzzleFX](https://github.com/lestard/ColorPuzzleFX): A small javafx puzzle game that is using mvvmfx
+
 ####Components####
 * [[MVVM Components|MVVM Components]]
 * [[Dependency Injection|Dependency Injection]]
