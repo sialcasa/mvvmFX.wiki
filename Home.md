@@ -12,4 +12,4 @@ __mvvm(FX)__ is an application framework for implementing the [[MVVM|MVVM]] patt
 * [[ViewLoader|ViewLoader]]
 * [[ListenerCleaner|ListenerCleaner]]
 * [[NotificationCenter|NotificationCenter]]
-* [[SizeBindings|SizeBindings]]
+* [[SizeBindingBuilder|SizeBindingBuilder]]
