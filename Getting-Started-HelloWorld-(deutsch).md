@@ -192,4 +192,4 @@ Mittels **DataBinding** wird die Verbindung zwischen dem Label und dem ViewModel
 Die Zeile `helloLabel.textProperty().bind(viewModel.helloMessage());` bedeutet, dass wir die Text-Property des Labels an das "helloMessage"-StringProperty aus dem ViewModel binden. Da im ViewModel als initialer Wert dieses Properties der String "Hello World" vergeben wurde, übernimmt nun das Label diesen Wert und zeigt ihn in der View an.
 
 Der komplette Code des Beispiels ist auch zu finden unter:
-[mvvmfx-helloworld](../../tree/develop/examples/mvvmfx-helloworld)
+[mvvmfx-helloworld](../../mvvmfx/tree/develop/examples/mvvmfx-helloworld)
