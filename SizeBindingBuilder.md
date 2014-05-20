@@ -7,9 +7,9 @@ ScrollPane a = new ScrollPane();
 VBox b = new VBox();
 
 a.minWidthProperty().bind(b.widthProperty());
-a.minheightProperty().bind(b.heightProperty())
+a.minheightProperty().bind(b.heightProperty());
 a.maxWidthProperty().bind(b.widthProperty());
-a.maxheightProperty().bind(b.heightProperty())
+a.maxheightProperty().bind(b.heightProperty());
 ```
 
 With the SizeBindingBuilder class you can do things like:
