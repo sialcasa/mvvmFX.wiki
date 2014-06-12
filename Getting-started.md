@@ -1,1 +1,0 @@
-* HelloWorld ([[english|helloworld-en]] | [[deutsch|Getting-Started-HelloWorld-(deutsch)]])
