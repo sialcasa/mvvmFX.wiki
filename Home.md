@@ -10,7 +10,7 @@ __mvvm(FX)__ is an application framework for implementing the [[MVVM|MVVM]] patt
 ####Components####
 * [[MVVM Components|MVVM Components]]
 * [[Dependency Injection|Dependency Injection]]
-* [[ViewLoader|ViewLoader]]
+* [[FluentViewLoader|FluentViewLoader]]
 * [[ListenerCleaner|ListenerCleaner]]
 * [[NotificationCenter|NotificationCenter]]
 * [[SizeBindingBuilder|SizeBindingBuilder]]
