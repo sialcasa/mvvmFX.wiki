@@ -1,5 +1,5 @@
 ### Notifications ###
-__de.saxsys.jfx.mvvm.notifications__
+__de.saxsys.mvvmfx.notifications__
 
 This package provides an observer mechanism that you can use to send notifications which are identified by a string throught all of the application. You can pass objects with an notification.
 
