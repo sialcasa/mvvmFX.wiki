@@ -30,9 +30,6 @@ Example:
             launch(args);
         }
     
-        @Inject
-        private ViewLoader viewLoader;
-    
         @Override
         public void start(Stage stage){
            // your code to initialize the view.
@@ -65,9 +62,6 @@ Example:
         public static void main(final String[] args) {
             launch(args);
         }
-
-        @Inject
-        private ViewLoader viewLoader;
 
         @Override
         public void startMvvmfx(final Stage stage) throws Exception {
