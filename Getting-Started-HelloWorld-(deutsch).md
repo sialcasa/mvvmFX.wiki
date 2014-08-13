@@ -1,13 +1,13 @@
 In dieser Anleitung wird eine einfache HalloWelt-Anwendung mit mvvmFX entwickelt. Benötigt werden:
 - Maven
-- Java in Version 7 oder 8
+- Java in Version 8
 - Beliebiger Java-Editor/IDE
 - (Optional) JavaFX SceneBuilder
 
 ### Maven-Projekt anlegen
 
 Zunächst wird ein Maven-Projekt für das Beispiel angelegt. In der POM.xml wird die Abhängigkeit auf mvvmFX eingetragen sowie
-die Java-Version bestimmt. In diesem Beispiel Java 7.
+die Java-Version bestimmt.
 
 	<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -15,20 +15,20 @@ die Java-Version bestimmt. In diesem Beispiel Java 7.
         <modelVersion>4.0.0</modelVersion>
         <groupId>de.saxsys</groupId>
         <artifactId>mvvmfx-helloworld</artifactId>
-        <version>0.2.0</version>
+        <version>0.3.0</version>
         <name>HelloWorld Example</name>
         
         <properties>
             <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-            <maven.compiler.source>1.7</maven.compiler.source>
-            <maven.compiler.target>1.7</maven.compiler.target>
+            <maven.compiler.source>1.8</maven.compiler.source>
+            <maven.compiler.target>1.8</maven.compiler.target>
         </properties>
     
         <dependencies>
             <dependency>
                 <groupId>de.saxsys</groupId>
                 <artifactId>mvvmFX</artifactId>
-                <version>0.2.0</version>
+                <version>0.3.0</version>
             </dependency>
         </dependencies>
     
@@ -70,20 +70,20 @@ Wir beschreiben unsere Oberfläche mit dem XML-Dialekt **FXML**. Einer der Grün
 Seit Version 0.2.0 unterstützt mvvmFX sowohl Views auf Basis von FXML also auch direkt in Java geschriebene Views. In diesem Tutorial beschränken wir uns jedoch auf die FXML-Variante.
 Für mvvmFX besteht eine View (also ein Oberflächen-Bestandteil) aus einer FXML-Datei und einer dazugehörenden Java-Klasse. Diese
 Java-Klasse hat per Konvention den gleichen Namen, wie die FXML-Datei und muss im gleichen Package liegen. Diese Konventionen ermöglichen es,
-mit möglichst wenig Konfigurationsaufwand auszukommen (Convention-Over-Configuration).
+mit möglichst wenig Konfigurationsaufwand auszukommen (**Convention-Over-Configuration**).
 
-Ausserdem sieht das Model-View-ViewModel Design Pattern vor, dass eine View jeweils ein ViewModel besitzt.
+Ausserdem sieht das **Model-View-ViewModel** Design Pattern vor, dass eine View jeweils ein **ViewModel** besitzt.
 
 ##### ViewModel
 
-Für unser Beispiel beginnen wir mit der ViewModel-Klasse. Diese nenenn wir `HelloWorldViewModel` und implementieren das Interface `de.saxsys.jfx.mvvm.api.ViewModel`. In dieser Klasse können wir später View-Spezifische Logik implementieren, fürs erste bleibt die Klasse jedoch leer.
+Für unser Beispiel beginnen wir mit der ViewModel-Klasse. Diese nenenn wir `HelloWorldViewModel` und implementieren das Interface `de.saxsys.mvvmfx.ViewModel`. In dieser Klasse können wir später View-Spezifische Logik implementieren, fürs Erste bleibt die Klasse jedoch leer.
 
 	public class HelloWorldViewModel implements ViewModel {
 	}
 
 ##### View
 
-Anschließend legen wir die View-Klasse `HelloWorldView` an. Diese Klasse implementiert das Interface  `de.saxsys.jfx.mvvm.api.FxmlView`. Als generischen Typ müssen wir auf das ViewModel verweisen. Damit ist die Logische Verbindung der View zu dem ViewModel hergestellt. Ausserdem implementieren wir das Interface `Initializable`, welches zu JavaFX gehört. Dieses Interface schreibt eine Methode `initialize` vor, die automatisch ausgeführt wird, sobald die View komplett geladen ist. Diese Methode werden wir später noch brauchen.
+Anschließend legen wir die View-Klasse `HelloWorldView` an. Diese Klasse implementiert das Interface  `de.saxsys.mvvmfx.FxmlView`. Als generischen Typ müssen wir auf das ViewModel verweisen. Damit ist die Logische Verbindung der View zu dem ViewModel hergestellt. Ausserdem implementieren wir das Interface `Initializable`, welches zu JavaFX gehört. Dieses Interface schreibt eine Methode `initialize` vor, die automatisch ausgeführt wird, sobald die View komplett geladen ist. Diese Methode werden wir später noch brauchen.
 
     public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializable {
         @Override
@@ -94,7 +94,7 @@ Anschließend legen wir die View-Klasse `HelloWorldView` an. Diese Klasse implem
 
 ##### FXML
 
-Nun legen wir unsere FXML-Datei an. Wie oben bereits erwähnt müssen dafür bestimmte Konventionen eingehalten werden damit mvvmFX die Datei findet und laden kann. Als Dateinamen verwenden wir `HelloWorldView.fxml` und legen sie ins gleiche Package wie die View-Datei.
+Nun legen wir unsere FXML-Datei an. Wie oben bereits erwähnt müssen dafür bestimmte Konventionen eingehalten werden, damit mvvmFX die Datei findet und laden kann. Als Dateinamen verwenden wir `HelloWorldView.fxml` und legen sie ins gleiche Package wie die View-Datei.
 
 > **Hinweis für Maven:** Maven sieht getrennte Verzeichnisse für Java-Klassen (`src/main/java`) und andere Resourcen (`src/main/resources`) vor. Für Maven gelten FXML-Dateien als eben solche anderen Resourcen und sollten deshalb korrekter Weise auch nicht im src/main/java-Verzeichnis sondern unterhalb des src/main/resources-Verzeichnisses abgelegt werden. Wichtig ist jedoch, dass trotzdem die Konvention eingehalten wird und die FXML-Dateien im gleichen Package liegen, d.h. man muss unterhalb von src/main/resources die Package-Struktur mit Verzeichnissen nachbilden. In unserem Beispiel legen wir die FXML-Dateien deshalb in `src/main/resources/de/saxsys/jfx/mvvmfx/helloworld/` ab. Maven fügt beim Bauen letztlich beide Verzeichnisse wieder zusammen und sorgt damit dafür, dass die FXML-Dateien und die Java-Klassen wieder direkt nebeneinander liegen.
 
@@ -121,16 +121,15 @@ Die FXML-Datei könnte man nun z.B. mit dem SceneBuilder gestalten oder aber per
 ### Starter anpassen und mvvmFX-View laden
 
 Die View ist fürs erste fertig. Damit sie jedoch auch angezeigt wird, müssen wir sie zunächst per mvvmFX laden und in den SceneGraph legen.
-Dafür passen wir die Starter-Klasse an. Hier erzeugen wir uns einen neuen `ViewLoader`, der, wie der Name andeutet, für das Laden von Views zuständig ist.
-Als Ergebnis bekommen wir ein `ViewTuple`, welches auch das Root-Element aus der geladenen FXML-Datei enthält. Dieses Root-Element können wir nun in den Scene-Graph der Stage hinein legen und somit anzeigen.
+Dafür passen wir die Starter-Klasse an. MvvmFX stellt zum Laden von Views eine Fluent-API bereit: Den 'FluentViewLoader'. Mit diesem können wir auf einfache Weise unsere View laden.
+
+Als Ergebnis bekommen wir ein `ViewTuple`, welches auch das Root-Element aus der geladenen FXML-Datei enthält. Dieses Root-Element können wir nun in den *Scene-Graph* der *Stage* hinein legen und somit anzeigen.
 
     @Override
     public void start(Stage stage){
         stage.setTitle("Hello World Application");
 
-        ViewLoader viewLoader = new ViewLoader();
-
-        ViewTuple<HelloWorldView, HelloWorldViewModel> viewTuple = viewLoader.loadViewTuple(HelloWorldView.class);
+        ViewTuple<HelloWorldView, HelloWorldViewModel> viewTuple = FluentViewLoader.fxmlView(HelloWorldView.class).load();
 
         Parent root = viewTuple.getView();
         stage.setScene(new Scene(root));
@@ -139,9 +138,9 @@ Als Ergebnis bekommen wir ein `ViewTuple`, welches auch das Root-Element aus der
 
 ## Anzeigetext in ViewModel verschieben
 
-Bisher wird die angezeigte Meldung in der FXML-Datei hartkodiert. Das Pattern Model-View-ViewModel besagt aber, dass der Zustand der View im ViewModel abgebildet wird. Deshalb wollen wir dies nun anpassen und die angezeigte Meldung stattdessen im ViewModel platzieren.
+Bisher wird die angezeigte Meldung in der FXML-Datei hartkodiert. Das Pattern *Model-View-ViewModel* besagt aber, dass der Zustand der View im ViewModel abgebildet wird. Deshalb wollen wir dies nun anpassen und die angezeigte Meldung stattdessen im ViewModel platzieren.
 
-Im ViewModel legen wir dafür eine StringProperty mit namen "helloMessage" und dem initialen Wert "Hello World" an, inklusive getter und setter.
+Im ViewModel legen wir dafür eine *StringProperty* mit namen "helloMessage" und dem initialen Wert "Hello World" an, inklusive getter und setter.
 
     public class HelloWorldViewModel implements ViewModel {
     
@@ -172,7 +171,7 @@ Wenn man möchte, kann man problemlos beide Attribute paralell verwenden und ihn
 In der View-Klasse können wir nun auf dieses Label zugreifen. Dazu legen wir in der HelloWorldView-Klasse eine Instanzvariable vom Typ *Label* an und vergeben die Bezeichnung "helloLabel". Der Name ist wichtig an dieser Stelle: Damit die Zuordnung funktioniert muss die Instanzvariable genauso heißen, wie die ID, die dem Label in der FXML-Datei gegeben wurde. Zusätzlich müssen wir die Instanzvariable mit der Annotation `javafx.fxml.FXML` versehen.
 
 Die `initialize` Methode in der View-Klasse, die wir implementiert aber vorhin noch leer gelassen haben, wird nun benutzt um die Verbindung des Labels mit dem ViewModel festzulegen. 
-Dafür müssen wir uns jedoch erstmal das ViewModel holen. Dazu legen wir eine Instanzvariable vom Typ des ViewModels an, in unserem Fall also `HelloWorldViewModel`. Diese Instanzvariable versehen wir mit der mvvmfx-Annotation `de.saxsys.jfx.mvvm.api.InjectViewModel`, wodurch sich das Framework um die Zuordnung des ViewModels kümmert:
+Dafür müssen wir uns jedoch erstmal das ViewModel holen. Dazu legen wir eine Instanzvariable vom Typ des ViewModels an, in unserem Fall also `HelloWorldViewModel`. Diese Instanzvariable versehen wir mit der mvvmfx-Annotation `de.saxsys.mvvmfx.InjectViewModel`, wodurch sich das Framework um die Zuordnung des ViewModels kümmert:
 
     public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializable  {
     
