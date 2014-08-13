@@ -1,4 +1,4 @@
-__de.saxsys.jfx.mvvm.utils.sizebinding.SizeBindingBuilder__
+__de.saxsys.mvvmfx.utils.sizebinding.SizeBindingBuilder__
 
 We often had the case, that an element should have the same size or at least the width of another element. You would have to do it on this way:
 
