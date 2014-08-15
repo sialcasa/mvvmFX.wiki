@@ -192,3 +192,6 @@ Die Zeile `helloLabel.textProperty().bind(viewModel.helloMessage());` bedeutet, 
 
 Der komplette Code des Beispiels ist auch zu finden unter:
 [mvvmfx-helloworld](../../mvvmfx/tree/develop/examples/mvvmfx-helloworld)
+
+Ausserdem existiert eine Variante dieses Beispiels, in dem die UI nicht mit FXML sondern klassisch mit
+Java-Code beschrieben wird: [mvvmfx-helloworld-without-fxml](../../mvvmfx/tree/develop/examples/mvvmfx-helloworld-without-fxml)
