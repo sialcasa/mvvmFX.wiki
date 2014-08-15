@@ -4,7 +4,7 @@ In dieser Anleitung wird eine einfache HalloWelt-Anwendung mit mvvmFX entwickelt
 - Beliebiger Java-Editor/IDE
 - (Optional) JavaFX SceneBuilder
 
-### Maven-Projekt anlegen
+### 1. Maven-Projekt anlegen
 
 Zunächst wird ein Maven-Projekt für das Beispiel angelegt. In der POM.xml wird die Abhängigkeit auf mvvmFX eingetragen sowie
 die Java-Version bestimmt.
@@ -39,7 +39,7 @@ Neben der POM-Datei sollten wir auch die für Maven typische Verzeichnis-Struktu
 - src/main/java
 - src/main/resources
 
-### JavaFX Starter-Klasse
+### 2. JavaFX Starter-Klasse
 
 Als erstes legen wir eine Java-Klasse zum Starten der Anwendung an. Im Beispiel benutzen wir das Package `de.saxsys.jfx.mvvmfx.helloworld`.
 Die Klasse nennen wir `Starter` und fügen eine main-Methode hinzu. Ausserdem leiten wir von `javafx.application.Application` ab um den Einstiegspunkt in die
@@ -60,7 +60,7 @@ JavaFX-Anwendung zu definieren.
 Diese einfache Anwendung lässt sich bereits starten. Es erscheint ein leeres Fenster mit der Titel-Leiste "Hello World Application".
 
 
-### View anlegen
+### 3. View anlegen
 
 Um eine richtige Programmoberfläche zu entwickeln gibt es bei JavaFX im Prinzip zwei Varianten: Wir können klassisch im Java-Code
 die Oberflächen-Elemente instanziieren und zusammenbauen. Alternativ und in vielen Fällen besser geeignet ist jedoch die zweite Variante:
@@ -74,14 +74,14 @@ mit möglichst wenig Konfigurationsaufwand auszukommen (**Convention-Over-Config
 
 Ausserdem sieht das **Model-View-ViewModel** Design Pattern vor, dass eine View jeweils ein **ViewModel** besitzt.
 
-##### ViewModel
+#### ViewModel
 
 Für unser Beispiel beginnen wir mit der ViewModel-Klasse. Diese nenenn wir `HelloWorldViewModel` und implementieren das Interface `de.saxsys.mvvmfx.ViewModel`. In dieser Klasse können wir später View-Spezifische Logik implementieren, fürs Erste bleibt die Klasse jedoch leer.
 
 	public class HelloWorldViewModel implements ViewModel {
 	}
 
-##### View
+#### View
 
 Anschließend legen wir die View-Klasse `HelloWorldView` an. Diese Klasse implementiert das Interface  `de.saxsys.mvvmfx.FxmlView`. Als generischen Typ müssen wir auf das ViewModel verweisen. Damit ist die Logische Verbindung der View zu dem ViewModel hergestellt. Ausserdem implementieren wir das Interface `Initializable`, welches zu JavaFX gehört. Dieses Interface schreibt eine Methode `initialize` vor, die automatisch ausgeführt wird, sobald die View komplett geladen ist. Diese Methode werden wir später noch brauchen.
 
@@ -92,7 +92,7 @@ Anschließend legen wir die View-Klasse `HelloWorldView` an. Diese Klasse implem
     }
 
 
-##### FXML
+#### FXML
 
 Nun legen wir unsere FXML-Datei an. Wie oben bereits erwähnt müssen dafür bestimmte Konventionen eingehalten werden, damit mvvmFX die Datei findet und laden kann. Als Dateinamen verwenden wir `HelloWorldView.fxml` und legen sie ins gleiche Package wie die View-Datei.
 
@@ -118,7 +118,7 @@ Die FXML-Datei könnte man nun z.B. mit dem SceneBuilder gestalten oder aber per
     </VBox>
 
 
-### Starter anpassen und mvvmFX-View laden
+### 4. Starter anpassen und mvvmFX-View laden
 
 Die View ist fürs erste fertig. Damit sie jedoch auch angezeigt wird, müssen wir sie zunächst per mvvmFX laden und in den SceneGraph legen.
 Dafür passen wir die Starter-Klasse an. MvvmFX stellt zum Laden von Views eine Fluent-API bereit: Den 'FluentViewLoader'. Mit diesem können wir auf einfache Weise unsere View laden.
@@ -136,7 +136,7 @@ Als Ergebnis bekommen wir ein `ViewTuple`, welches auch das Root-Element aus der
         stage.show();
     }
 
-## Anzeigetext in ViewModel verschieben
+### 5. Anzeigetext in ViewModel verschieben
 
 Bisher wird die angezeigte Meldung in der FXML-Datei hartkodiert. Das Pattern *Model-View-ViewModel* besagt aber, dass der Zustand der View im ViewModel abgebildet wird. Deshalb wollen wir dies nun anpassen und die angezeigte Meldung stattdessen im ViewModel platzieren.
 
