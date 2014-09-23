@@ -8,7 +8,7 @@ __mvvm(FX)__ is an application framework for implementing the Pattern **Model-Vi
 * [[Getting Started (english)|Getting-Started-HelloWorld-(english)]]
 * [[Getting Started (deutsch)|Getting-Started-HelloWorld-(deutsch)]]
 
-#### Examples
+#### Applications that are using mvvmFX
 * [ColorPuzzleFX](https://github.com/lestard/ColorPuzzleFX): A small javafx puzzle game that is using mvvmfx
 * [SnakeFX](https://github.com/lestard/SnakeFX): A javafx clone of the old mobile phone game 'snake'
 
