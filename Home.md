@@ -9,7 +9,7 @@ __mvvm(FX)__ is an application framework for implementing the [[MVVM|MVVM]] patt
 * [SnakeFX](https://github.com/lestard/SnakeFX): A javafx clone of the old mobile phone game 'snake'
 
 ####Components####
-* [[MVVM Components|MVVM Components]]
+* [[mvvmFX Components|mvvmFX Components]]
 * [[Dependency Injection|Dependency Injection]]
 * [[FluentViewLoader|FluentViewLoader]]
 * [[ListenerManager]]
