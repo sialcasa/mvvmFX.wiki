@@ -1,4 +1,8 @@
-__mvvm(FX)__ is an application framework for implementing the [[MVVM|MVVM]] pattern with JavaFX. 
+__mvvm(FX)__ is an application framework for implementing the Pattern **Model-View-ViewModel** or  **MVVM** with JavaFX. 
+
+#### About the Pattern MVVM
+* [[MVVM-Overview]]
+* [[MVVM-in-more-detail]]
 
 ####Tutorials####
 * [[Getting Started (english)|Getting-Started-HelloWorld-(english)]]
