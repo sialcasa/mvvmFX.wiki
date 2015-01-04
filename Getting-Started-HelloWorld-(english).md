@@ -30,8 +30,8 @@ the dependency to mvvmFX and change the java version.
         <dependencies>
             <dependency>
                 <groupId>de.saxsys</groupId>
-                <artifactId>mvvmFX</artifactId>
-                <version>0.3.0</version>
+                <artifactId>mvvmfx</artifactId>
+                <version>1.0.0</version>
             </dependency>
         </dependencies>
 
