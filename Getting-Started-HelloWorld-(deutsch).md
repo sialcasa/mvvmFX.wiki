@@ -27,8 +27,8 @@ die Java-Version bestimmt.
         <dependencies>
             <dependency>
                 <groupId>de.saxsys</groupId>
-                <artifactId>mvvmFX</artifactId>
-                <version>0.3.0</version>
+                <artifactId>mvvmfx</artifactId>
+                <version>1.0.0</version>
             </dependency>
         </dependencies>
     
