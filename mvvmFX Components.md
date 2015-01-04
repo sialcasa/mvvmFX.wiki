@@ -30,7 +30,7 @@ public class PersonView implements FxmlView<PersonViewModel> {
 }
 ```
 
-It is garanteed that the viewModel will be injected before the `initialize` method of the View is called. This is true for both the explicit `initialize` method that has to be implemented when you use JavaFX`s [javafx.fxml.Initializeable](http://download.java.net/jdk8/jfxdocs/javafx/fxml/Initializable.html) interface and the implicit `initialize` method that is based on naming conventions of the FXMLLoader (see [here](http://download.java.net/jdk8/jfxdocs/javafx/fxml/Initializable.html)).
+It is garanteed that the viewModel will be injected before the `initialize` method of the View is called. This is true for both the explicit `initialize` method that has to be implemented when you use JavaFX's [javafx.fxml.Initializeable](http://download.java.net/jdk8/jfxdocs/javafx/fxml/Initializable.html) interface and the implicit `initialize` method that is based on naming conventions of the FXMLLoader (see [here](http://download.java.net/jdk8/jfxdocs/javafx/fxml/Initializable.html)).
 
 
 ### FluentViewLoader
