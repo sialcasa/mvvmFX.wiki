@@ -9,7 +9,7 @@ MvvmFX supports CDI and Guice as dependency injection frameworks out of the box.
 
 #### CDI/Weld Support
 
-There is an [mvvmFX extension for CDI](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-parent/mvvmfx-cdi) available. To add CDI support you need to add the maven dependency:
+There is an [mvvmFX extension for CDI](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-cdi) available. To add CDI support you need to add the maven dependency:
     
     <dependency>
         <groupId>de.saxsys</groupId>
@@ -41,7 +41,7 @@ Another example can be seen at [mvvmfx-cdi-starter](https://github.com/sialcasa/
 
 #### Guice Support
 
-There is an [mvvmFX extension for Guice](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-parent/mvvmfx-guice) available. To add Guice support you need to add the maven dependency:
+There is an [mvvmFX extension for Guice](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-guice) available. To add Guice support you need to add the maven dependency:
 
     <dependency>
         <groupId>de.saxsys</groupId>
