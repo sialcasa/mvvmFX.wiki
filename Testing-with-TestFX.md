@@ -3,7 +3,7 @@
 [TestFX](https://github.com/TestFX/TestFX) is a library for intergration testing of JavaFX applications and components. It provides an API for "interacting with, and verifying the behavior of, JavaFX applications". This wiki page shows you how to test mvvmFX applications or components with TestFX. 
 
 
-As TestFX tests are integration tests you need to take care when you are using a dependency injection framework together with mvvmFX. 
+As TestFX tests are [integration tests](#unittest-vs-integrationtest) you need to take care when you are using a dependency injection framework together with mvvmFX. 
 
 ### mvvmFX View without Dependency Injection
 
@@ -24,7 +24,7 @@ public class MyTest extends GuiTest {
 
 ### MvvmFX View with Dependency Injection setup in the test
 
-This can be seen in the [books-example](/develop/examples/mvvmfx-books-example/src/test/java/de/saxsys/mvvmfx/examples/books/BooksExampleIT.java). It uses [EasyDI](https://github.com/lestard/EasyDI) as dependency injection library.
+This can be seen in the [books-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-books-example/src/test/java/de/saxsys/mvvmfx/examples/books/BooksExampleIT.java). It uses [EasyDI](https://github.com/lestard/EasyDI) as dependency injection library.
 
 ```
 public class MyTest extends GuiTest {
@@ -45,8 +45,8 @@ public class MyTest extends GuiTest {
 
 ### MvvmFX application with CDI/Guice
 
-When using the [mvvmfx-cdi](/develop/mvvmfx-cdi) or [mvvmfx-guice](/develop/mvvmfx-guice) package for your application, the setup of the dependency injection framework is done in a special application class. For testing the application with TestFX you need to 
-configure the TestFX testrunner to use your application class instead of creating one on its own. This is only possible in newer beta releases of TestFX. In the [contacts-example](/develop/examples/mvvmfx-contacts/src/test/java/de/saxsys/mvvmfx/contacts/AppTestFxIT.java) we have an example TestFX test case that uses the 4.0.0-SNAPSHOT version of TestFX.
+When using the [mvvmfx-cdi](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-cdi) or [mvvmfx-guice](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-guice) package for your application, the setup of the dependency injection framework is done in a special application class. For testing the application with TestFX you need to 
+configure the TestFX testrunner to use your application class instead of creating one on its own. This is only possible in newer beta releases of TestFX. In the [contacts-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-contacts/src/test/java/de/saxsys/mvvmfx/contacts/AppTestFxIT.java) we have an example TestFX test case that uses the 4.0.0-SNAPSHOT version of TestFX.
 
 ```
 public class MyTest extends FxRobot {
