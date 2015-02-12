@@ -78,6 +78,7 @@ To plug in other dependency injection frameworks you have to use the [`MvvmFX.se
 
 This callback gets a class type as parameter and has to return an instance of the given type. Your implementation of this callback should return an instance that is created and managed by your dependency injection framework. This callback will be called when a fxml file is loaded to get an instance of the specified Code-Behind class (specified by the `controller` attribute).
 
+The integration of DI frameworks can be seen in the [books-example](https://github.com/sialcasa/mvvmFX/blob/develop/examples/mvvmfx-books-example/src/main/java/de/saxsys/mvvmfx/examples/books/App.java#L41) where the the DI library [EasyDI](https://github.com/lestard/EasyDI) is used. Other examples for EasyDI can be found [here](https://github.com/lestard/SnakeFX/blob/master/src/main/java/eu/lestard/snakefx/Launcher.java#L41) and [here](https://github.com/lestard/nonogram/blob/master/src/main/java/eu/lestard/nonogram/Launcher.java#L22).
 
 #### No Dependency Injection
 
