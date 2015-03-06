@@ -1,5 +1,3 @@
-# ListView containing mvvmFX views
-
 The `ListView` is a JavaFX component to show a variing number of elements in the UI. By default the ListView contains simple string representations of the list entries. But it's also possible to define a ListView of more complex representations. This is done via the [CellFactory][CellFactory] of the ListView. This way we can create a ListView that contains mvvmFX Views as list entries.
 
 As an example we can look at our [books-example][mvvmfx-books-example]. It has a ListView that shows the found books for a given search string. Each list entry shows the title of the book in a big font and the author name in a smaller font in braces. Each entry is a [BookListItemView][BookListItemView] with [this fxml file][BookListItemView.fxml] and the [BookListItemViewModel][BookListItemViewModel] as ViewModel.
