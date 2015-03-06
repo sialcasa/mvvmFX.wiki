@@ -21,3 +21,4 @@
 * [[ListenerManager]]
 * [[NotificationCenter|NotificationCenter]]
 * [[SizeBindingBuilder|SizeBindingBuilder]]
+* [[Using mvvmFX views in ListView|ListView-containing-mvvmFX-views]]
