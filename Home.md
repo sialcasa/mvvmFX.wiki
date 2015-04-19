@@ -21,5 +21,5 @@
 * [[ListenerManager]]
 * [[NotificationCenter|NotificationCenter]]
 * [[SizeBindingBuilder|SizeBindingBuilder]]
-* [[Mapping between Model and ViewModel|ModdelWrapper]]
+* [[Mapping between Model and ViewModel|ModelWrapper]]
 * [[Using mvvmFX views in ListView|ListView-containing-mvvmFX-views]]
