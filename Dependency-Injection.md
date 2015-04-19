@@ -2,7 +2,7 @@
 
 Dependency Injection is a design pattern that answers the question of how a class get references to instances of other classes it depends on. Instead of creating the instances by yourself (with the `new` operator) or getting them from a [factory](https://en.wikipedia.org/wiki/Factory_pattern) or [service locator](https://en.wikipedia.org/wiki/Service_locator_pattern), the references are passed into the class from outside, for example as a constructor parameter.
 
-You can implement this design pattern by hand but there are also many frameworks available like [CDI](http://www.cdi-spec.org/), [Guice](http://code.google.com/p/google-guice/), [EasyDI](https://github.com/lestard/EasyDI) [Spring Framework](http://projects.spring.io/spring-framework/) and [EJB](https://en.wikipedia.org/wiki/Enterprise_JavaBeans).
+You can implement this design pattern by hand but there are also many frameworks available like [CDI](http://www.cdi-spec.org/), [Guice](http://code.google.com/p/google-guice/), [EasyDI](https://github.com/lestard/EasyDI), [Spring Framework](http://projects.spring.io/spring-framework/) and [EJB](https://en.wikipedia.org/wiki/Enterprise_JavaBeans).
 
 MvvmFX supports CDI and Guice as dependency injection frameworks out of the box. Other frameworks can be plugged in into mvvmFX but it's also possible to use mvvmFX without dependency injection at all. 
 
