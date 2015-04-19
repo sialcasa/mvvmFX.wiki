@@ -1,5 +1,5 @@
 ### Notifications ###
-__de.saxsys.mvvmfx.notifications__
+__de.saxsys.mvvmfx.utils.notifications__
 
 This package provides an observer mechanism that you can use to send notifications which are identified by a string throught all of the application. You can pass objects with an notification.
 
@@ -11,7 +11,7 @@ private NotificationCenter notificationCenter;
 
 [...]
 
-notificationCenter.addObserverForName("someNotification",
+notificationCenter.subscribe("someNotification",
 			new NotificationObserver() {
 			
 			@Override
@@ -28,7 +28,7 @@ private NotificationCenter notificationCenter;
 
 [...]
 
-notificationCenter.postNotification("someNotification");
+notificationCenter.publish("someNotification");
 
-notificationCenter.postNotification("someNotification","arg1",new CustomArgTwo());
+notificationCenter.publish("someNotification","arg1",new CustomArgTwo());
 ```
