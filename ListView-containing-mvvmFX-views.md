@@ -19,7 +19,7 @@ public void initialize(){
 
 With this setup JavaFX wouldn't know how to display the entries of the ListView. It would simply call the `toString()` method of `BookListItemViewModel` and show the result as String. This would result in a list of Strings like `de.saxsys.mvvmfx.examples.books.BookListItemViewModel@b64511` which isn't exactly what we are looking for. To fix this we need to tell JavaFX how it should visualize the list entries.
 
-For this purpose we have created some helper classes like the [ViewListCellFactory][ViewListCellFactory] that can be used as *CellFactory*. The code looks like this:
+For this purpose we have created some helper classes like the [CachedViewModelCellFactory][CachedViewModelCellFactory] that can be used as *CellFactory*. The code looks like this:
 
 ```
 @FXML
@@ -31,18 +31,18 @@ private MainViewModel viewModel;
 public void initialize(){
     bookList.setItems(viewModel.booksProperty());
 
-    ViewListCellFactory<BookListItemViewModel> cellFactory = 
-				itemViewModel -> FluentViewLoader.fxmlView(BookListItemView.class).viewModel(itemViewModel).load();
+    ViewListCellFactory<BookListItemViewModel> cellFactory =
+        new CachedViewModelCellFactory<>(viewModel 
+            -> FluentViewLoader.fxmlView(BookListItemView.class).viewModel(viewModel).load());
 		
     bookList.setCellFactory(cellFactory);
     ...
 }
 ```
+The `CachedViewModelCellFactory` takes a lambda as argument. The function has the singature `Callback<VM, ViewTuple<V, VM>>` where `V` is the generic type of the View (`BookListItemView` in our example) and `VM` is the generic type of the ViewModel (`BookListItemViewModel`). 
+This means the function takes an instance of a viewModel as argument and returns a `ViewTuple`. With the `.viewModel()` method of the `FluentViewLoader` we reuse the given viewModel argument for loading the View in the lambda. 
 
-In the example we have used a lambda to implement the ViewListCellFactory. It takes an instance of `BookListItemViewModel` and returns an instance of [ViewTuple][ViewTuple]. *ViewTuple* is an mvvmFX class that is returned by the `load()` method of the `FluentViewLoader`. It contains the loaded ViewModel, the View class and the [Parent][Parent] instance of the loaded view that can be added to the scene graph. The rest is done by the ViewListCellFactory.
-
-Please note that we used the `viewModel()` method of the FluentViewLoader and passed in the `itemViewModel` from the lambda as argument. Without this mvvmFX would create a new instance of the ViewModel for each list item on it's own. 
-
+The `CachedViewModelCellFactory` has an internal caching mechanism that is useful because the `ListView` will call the CellFactory multiple times for the same items. 
 
 [CellFactory]: http://docs.oracle.com/javase/8/javafx/api/javafx/scene/control/ListView.html#cellFactoryProperty--
 
@@ -58,8 +58,8 @@ Please note that we used the `viewModel()` method of the FluentViewLoader and pa
 
 [MainViewModel]: https://github.com/sialcasa/mvvmFX/blob/develop/examples/mvvmfx-books-example/src/main/java/de/saxsys/mvvmfx/examples/books/MainViewModel.java
 
-[ViewListCellFactory]: https://sialcasa.github.io/mvvmFX/javadoc/1.0.0/mvvmfx/de/saxsys/mvvmfx/utils/viewlist/ViewListCellFactory.html
+[CachedViewModelCellFactory]: https://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/utils/viewlist/CachedViewModelCellFactory.html
 
-[ViewTuple]: https://sialcasa.github.io/mvvmFX/javadoc/1.0.0/mvvmfx/de/saxsys/mvvmfx/ViewTuple.html
+[ViewTuple]: https://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/ViewTuple.html
 
 [Parent]: http://docs.oracle.com/javase/8/javafx/api/javafx/scene/Parent.html
