@@ -2,7 +2,7 @@
 
 Dependency Injection is a design pattern that answers the question of how a class get references to instances of other classes it depends on. Instead of creating the instances by yourself (with the `new` operator) or getting them from a [factory](https://en.wikipedia.org/wiki/Factory_pattern) or [service locator](https://en.wikipedia.org/wiki/Service_locator_pattern), the references are passed into the class from outside, for example as a constructor parameter.
 
-You can implement this design pattern by hand but there are also many frameworks available like [CDI](http://www.cdi-spec.org/), [Guice](http://code.google.com/p/google-guice/), [Spring Framework](http://projects.spring.io/spring-framework/) and [EJB](https://en.wikipedia.org/wiki/Enterprise_JavaBeans).
+You can implement this design pattern by hand but there are also many frameworks available like [CDI](http://www.cdi-spec.org/), [Guice](http://code.google.com/p/google-guice/), [EasyDI](https://github.com/lestard/EasyDI) [Spring Framework](http://projects.spring.io/spring-framework/) and [EJB](https://en.wikipedia.org/wiki/Enterprise_JavaBeans).
 
 MvvmFX supports CDI and Guice as dependency injection frameworks out of the box. Other frameworks can be plugged in into mvvmFX but it's also possible to use mvvmFX without dependency injection at all. 
 
@@ -74,7 +74,7 @@ Another example can be seen at [mvvmfx-guice-starter](https://github.com/sialcas
 
 #### Other Dependency Injection Frameworks
 
-To plug in other dependency injection frameworks you have to use the [`MvvmFX.setCustomDependencyInjector`](https://sialcasa.github.io/mvvmFX/javadoc/1.0.0/mvvmfx/de/saxsys/mvvmfx/MvvmFX.html#setCustomDependencyInjector-javafx.util.Callback-) method to set a callback of type `javafx.util.Callback<Class<?>,Object>`. 
+To plug in other dependency injection frameworks you have to use the [`MvvmFX.setCustomDependencyInjector`](https://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/MvvmFX.html#setCustomDependencyInjector-javafx.util.Callback-) method to set a callback of type `javafx.util.Callback<Class<?>,Object>`. 
 
 This callback gets a class type as parameter and has to return an instance of the given type. Your implementation of this callback should return an instance that is created and managed by your dependency injection framework. This callback will be called when a fxml file is loaded to get an instance of the specified Code-Behind class (specified by the `controller` attribute).
 
