@@ -7,20 +7,19 @@ You can use the Interface `ICleanable` to make your element cleanable. You shoul
 ```
 public class CustomPane extends Pane implements ICleanable{
 
-        @Inject
-        ListenerManager cleaner;
+    @Inject
+    ListenerManager cleaner;
 
-	public CustomPane(SomeLongLiving longLiving){
-		ChangeListener<Double> listener = new ChangeListener().......
+    public CustomPane(SomeLongLiving longLiving){
+        ChangeListener<Double> listener = new ChangeListener()...
 	
-		cleaner.register(longLiving.fooProperty(),listener);
-	}
+        cleaner.register(longLiving.fooProperty(),listener);
+    }
 	
-	@Override
-	public void clean(){
-		//Kills all Listeners
-		cleaner.clean();
-	}
-
+    @Override
+    public void clean(){
+        //Kills all Listeners
+        cleaner.clean();
+    }
 }
 ```
