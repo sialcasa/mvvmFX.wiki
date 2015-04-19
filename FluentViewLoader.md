@@ -1,6 +1,6 @@
 ## de.saxsys.mvvmfx.FluentViewLoader
 
-The `FluentViewLoader` class provides a fluent API to load views. You can use it for both [FxmlView](http://sialcasa.github.io/mvvmFX/javadoc/1.0.0/mvvmfx/de/saxsys/mvvmfx/FxmlView.html)s and [JavaView](http://sialcasa.github.io/mvvmFX/javadoc/1.0.0/mvvmfx/de/saxsys/mvvmfx/JavaView.html)s. The result of the loading is a [ViewTuple](http://sialcasa.github.io/mvvmFX/javadoc/1.0.0/mvvmfx/de/saxsys/mvvmfx/ViewTuple.html) that contains the loaded codeBehind, viewModel and the root element. 
+The `FluentViewLoader` class provides a fluent API to load views. You can use it for both [FxmlView](http://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/FxmlView.html)s and [JavaView](http://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/JavaView.html)s. The result of the loading is a [ViewTuple](http://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/ViewTuple.html) that contains the loaded codeBehind, viewModel and the root element. 
 
 ### Load a fxml based view
 
