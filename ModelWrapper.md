@@ -1,4 +1,4 @@
-#### de.saxsys.mvvmfx.utils.mapping.ModelWrapper
+#### de.saxsys.mvvmfx.utils.mapping.ModelWrapper (BETA)
 
 A helper class that can be used to simplify the mapping between the ViewModel and the Model for use cases where a
 typical CRUD functionality is needed and there is no big difference between the structure of the model class and the
@@ -118,13 +118,60 @@ public class PersonViewModel implements ViewModel {
 ```
  
 With `ModelWrapper`:
-
  
 ```java
 public class PersonViewModel implements ViewModel {
     private ModelWrapper<Person> wrapper = new ModelWrapper<>();
 
-    public void init(Person person) {
+    private Property<String> name = wrapper.field(Person::getName, Person::setName, "");
+    private Property<String> familyName = wrapper.field(Person::getFamilyName, Person::setFamilyName, "");
+    private Property<Integer> age = wrapper.field(Person::getAge, Person::setAge, 0);    
+
+    public void setPerson(Person person) {
+        wrapper.set(person);
+        wrapper.reload();
+    }
+
+    public void reset() {
+        wrapper.reset();
+    }
+
+    public void reloadFromModel(){
+        wrapper.reload();
+    }
+
+    public void save() {
+        if (someValidation()) {
+            wrapper.commit();
+        }
+    }
+
+    public Property<String> nameProperty(){
+        return name;
+    }
+
+    public Property<String> familyNameProperty(){
+        return familyName;
+    }
+
+    public Property<Integer> ageProperty() {
+        return age;
+    }
+}
+```
+ 
+In the first example without the `ModelWrapper` we have several lines of code that are specific for each field
+of the model. If we would add a new field to the model (for example "email") then we would have to update several
+pieces of code in the ViewModel.
+
+In the second example with the `ModelWrapper` we only define the fields with the `field` method of the wrapper. The handling of the *save*, *reset* and *reload* actions are independend from the fields. 
+The example can be written even shorter:
+
+```java
+public class PersonViewModel implements ViewModel {
+    private ModelWrapper<Person> wrapper = new ModelWrapper<>();
+
+    public void setPerson(Person person) {
         wrapper.set(person);
         wrapper.reload();
     }
@@ -156,11 +203,8 @@ public class PersonViewModel implements ViewModel {
     }
 }
 ```
- 
-In the first example without the `ModelWrapper` we have several lines of code that are specific for each field
-of the model. If we would add a new field to the model (for example "email") then we would have to update several
-pieces of code in the ViewModel.
 
-On the other hand in the example with the `ModelWrapper` there is only the definition of the Property accessors
-in the bottom of the class that is specific to the fields of the Model. For each field we have only one place in the
-ViewModel that would need an update when the structure of the model changes.
+This time we don't have fields for the wrapped properties in our ViewModel. Instead we directly call the `field` 
+method of the ModelWrapper in the accessor methods. When the View binds itselfs to the ViewModel it will use these methods and the Properties will be generated on the fly. 
+
+**Note** that we have added an additional argument of type string as first parameter. This is an *Identifier* for the field. This is needed because it is possible that the accessor method is invoked multiple times and we have to take care to not create new Properties every time but instead return the same Property when the method is called a second time.
