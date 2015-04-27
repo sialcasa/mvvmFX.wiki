@@ -54,11 +54,11 @@ command so that the View can use them. This way the logic for the commands is hi
 ```java
 public class MyViewModel implements ViewModel() {
     private Command saveCommand;
-    private BooleanProperty saveExecutable = new SimpleBooleanProperty();
+    private BooleanProperty precondition = new SimpleBooleanProperty();
 
     public MyViewModel() {
-        saveCommand = new DelegateCommand(this::save, saveExecutable);
-        saveExecutable.bind(...); // some conditional bindings.
+        saveCommand = new DelegateCommand(this::save, precondition);
+        precondition.bind(...); // some conditional bindings.
     }
     
     private void save() {
