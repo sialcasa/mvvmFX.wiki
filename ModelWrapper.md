@@ -123,9 +123,9 @@ With `ModelWrapper`:
 public class PersonViewModel implements ViewModel {
     private ModelWrapper<Person> wrapper = new ModelWrapper<>();
 
-    private Property<String> name = wrapper.field(Person::getName, Person::setName, "");
-    private Property<String> familyName = wrapper.field(Person::getFamilyName, Person::setFamilyName, "");
-    private Property<Integer> age = wrapper.field(Person::getAge, Person::setAge, 0);    
+    private StringProperty name = wrapper.field(Person::getName, Person::setName, "");
+    private StringProperty familyName = wrapper.field(Person::getFamilyName, Person::setFamilyName, "");
+    private IntegerProperty age = wrapper.field(Person::getAge, Person::setAge, 0);    
 
     public void setPerson(Person person) {
         wrapper.set(person);
@@ -146,15 +146,15 @@ public class PersonViewModel implements ViewModel {
         }
     }
 
-    public Property<String> nameProperty(){
+    public StringProperty nameProperty(){
         return name;
     }
 
-    public Property<String> familyNameProperty(){
+    public StringProperty familyNameProperty(){
         return familyName;
     }
 
-    public Property<Integer> ageProperty() {
+    public IntegerProperty ageProperty() {
         return age;
     }
 }
@@ -190,15 +190,15 @@ public class PersonViewModel implements ViewModel {
         }
     }
 
-    public Property<String> nameProperty(){
+    public StringProperty nameProperty(){
         return wrapper.field("name", Person::getName, Person::setName, "");
     }
 
-    public Property<String> familyNameProperty(){
+    public StringProperty familyNameProperty(){
         return wrapper.field("familyName", Person::getFamilyName, Person::setFamilyName, "");
     }
 
-    public Property<Integer> ageProperty() {
+    public IntegerProperty ageProperty() {
         return wrapper.field("age", Person::getAge, Person::setAge, 0);
     }
 }
