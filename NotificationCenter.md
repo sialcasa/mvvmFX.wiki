@@ -5,7 +5,7 @@ This package provides an observer mechanism that you can use to send notificatio
 
 #####Use the notification mechanism to notify the **View** from a **ViewModel**####
 
-Sometimes you want to trigger something in the View from the ViewModel. For this reason the ViewModel Interface offers two Default Methods, which can be used to communicate from the ViewModel to the View over the NotificationCenter.
+Sometimes you want to trigger something in the View from the ViewModel. For this reason the ViewModel Interface offers two Default Methods, which can be used to communicate from the ViewModel to the View using internally the NotificationCenter.
 
 `ViewModel#publish` and `ViewModel#subscribe`
 
