@@ -7,7 +7,9 @@ There are different types of Commands:
 
 #### DelegateCommand
 
-A `DelegateCommand` is an extension of a Service and takes an `Action` which is an extension of `Task`. To create a `DelegateCommand` you have to pass a `Supplier` that creates an `Action` (can be written as lambda).
+A `DelegateCommand` takes an `Action` which will be called, if the `execute` method of the `Command` is called. To create a `DelegateCommand` you have to pass a `Supplier` that creates an `Action` (can be written as lambda).
+
+> **Hint:** A `DelegateCommand` is an extension of a Service and takes an `Action` which is an extension of `Task`
 
 ```java
 new DelegateCommand(() -> new Action() {
