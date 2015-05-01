@@ -45,7 +45,7 @@ Command command = new DelegateCommand(() -> new Action() {
 			@Override
 			protected void action() throws Exception {
 				System.out.println("hello World");
-                                updateProgress(0.5,1.0); //Task functionality
+				updateProgress(0.5,1.0); //Task functionality
 			}
 }, true);
 ```
