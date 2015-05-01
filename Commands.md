@@ -7,9 +7,15 @@ There are different types of Commands:
 
 #### DelegateCommand
 
-A `DelegateCommand` encapsulates a single action. To create a `DelegateCommand` you have to pass a `Runnable` (can be written as lambda) to the constructor. 
+A `DelegateCommand` is an extension of a Service and takes an `Action` which is an extension of `Task`. To create a `DelegateCommand` you have to pass a `Supplier` that creates an `Action` (can be written as lambda).
+
 ```java
-Command command = new DelegateCommand(()-> System.out.println("hello World"));
+new DelegateCommand(() -> new Action() {
+			@Override
+			protected void action() throws Exception {
+				System.out.println("hello World");
+			}
+});
 ```
 
 ###### Executable conditions
@@ -21,14 +27,25 @@ To define under which conditions a command is executable you have to provide an 
 ObservableBooleanValue condition = new SimpleBooleanProperty();
 condition.setValue(false);
 
-Command command = new DelegateCommand(()-> System.out.println("hello World"), condition);
+new DelegateCommand(() -> new Action() {
+			@Override
+			protected void action() throws Exception {
+				System.out.println("hello World");
+			}
+},condition);
 ```
 
 ###### Run in background
-Normally a `DelegateCommand` is executed on the same thread as it is triggered from which typically will be the JavaFX thread. This is convenient for small actions. The drawback of this approach is that long-running actions will block the UI. For this use cases you can provide an additional constructor argument of type `boolean` to define whether the command should be executed in the background (in a new thread). In this case the command will take care for the updating of the `runningProperty` on the UI thread. 
+Normally a `DelegateCommand` is executed on the same thread as it is triggered from which typically will be the JavaFX thread. This is convenient for small actions. The drawback of this approach is that long-running actions will block the UI. For this use cases you can provide an additional constructor argument of type `boolean` to define whether the command should be executed in the background (in a new thread). In this case the command will take care for the updating of the `runningProperty` on the UI thread. You can use the whole `Task` interface in the implementation of the action method, because the `Action` is an extension of `Task`, .
 
 ```java
-Command command = new DelegateCommand(()-> someLongRunningAction(), true);
+Command command = new DelegateCommand(() -> new Action() {
+			@Override
+			protected void action() throws Exception {
+				System.out.println("hello World");
+                                updateProgress(0.5,1.0); //Task functionality
+			}
+}, true);
 ```
 
 #### CompositeCommand
@@ -39,8 +56,19 @@ For a typical use case of the composite command think for example of a text edit
 When the "Save All" button is pressed every document will be saved. 
 
 ```java
-Command saveTab1 = new DelegateCommand(() -> tab1.save());
-Command saveTab2 = new DelegateCommand(() -> tab2.save());
+Command saveTab1 = new DelegateCommand(() -> new Action() {
+			@Override
+			protected void action() throws Exception {
+				save()
+			}
+});
+
+Command saveTab2 = new DelegateCommand(() -> new Action() {
+			@Override
+			protected void action() throws Exception {
+				save();
+			}
+});
 ...
 
 Command saveAll = new CompositeCommand(saveTab1, saveTab2);
@@ -57,7 +85,13 @@ public class MyViewModel implements ViewModel() {
     private BooleanProperty precondition = new SimpleBooleanProperty();
 
     public MyViewModel() {
-        saveCommand = new DelegateCommand(this::save, precondition);
+        saveCommand = new DelegateCommand(() -> new Action() {
+			@Override
+			protected void action() throws Exception {
+				save();
+			}
+        }, precondition, true); //Async
+
         precondition.bind(...); // some conditional bindings.
     }
     
@@ -74,13 +108,18 @@ public class MyView implements FxmlView<MyViewModel> {
     @FXML
     Button saveButton;
 
+    @FXML
+    LoadingIndicator loadingIndicator;
+
     @InjectViewModel
     MyViewModel viewModel;
 
-    public MyView() {
+    public initialize() {
         saveButton.disableProperty().bind(viewModel.getSaveCommand().executableProperty().not());
+        loadingIndicator.visibleProperty(bind.getSaveCommand().runningProperty());
     }
 
+    @FXML //Method that is called if the button is clicked
     public void saveAction() {
         viewModel.getSaveCommand().execute();
     }
