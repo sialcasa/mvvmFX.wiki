@@ -208,3 +208,17 @@ This time we don't have fields for the wrapped properties in our ViewModel. Inst
 method of the ModelWrapper in the accessor methods. When the View binds itselfs to the ViewModel it will use these methods and the Properties will be generated on the fly. 
 
 **Note** that we have added an additional argument of type string as first parameter. This is an *Identifier* for the field. This is needed because it is possible that the accessor method is invoked multiple times and we have to take care to not create new Properties every time but instead return the same Property when the method is called a second time.
+
+## Dirty-Flag, Different-Flag
+In some use cases you like to know if some values where changed by the user or not. This can be done with the observable boolean values `dirtyProperty` and `differentProperty` that the ModelWrapper provides.
+
+**Dirty-Flag**
+The *dirty* flag indicates whether there was at least one property changed. As soon as as a wrapped property is
+changed this flag will switch to `true`. Only when either the `commit()` or `reload()` methods are invoked this flag will switch back to `false`.
+
+**Different-Flag**
+The *different* flag indicates whether there is a difference between the wrapped object and the properties of the ModelWrapper instance. When a value of the property is changed this flag will switch to `true`. If the
+value is changed back to the old value so that both the wrapped object and the property have the same value again, this flag will switch back to `false`. It will also switch to `false` if either the `commit()` or `reload()` methods are invoked.
+
+
+
