@@ -10,7 +10,7 @@ From the point of view of MVVM it is clear where these aspects should be handled
 
 ```java
 ValidationSupport validationSupport = new ValidationSupport();
-validationSupport.registerValidator(textField, Validator.createEmptyValidator("Text is required"));
+validationSupport.addValidators(textField, Validator.createEmptyValidator("Text is required"));
 ```
 
 Using mvvmFX, where should this code be placed? The `textField` is part of the View. But the View shouldn't know the validation logic (`createEmptyValidator`). If we would place this code in the View we couldn't easily test the validation logic. On the other hand if we would put this code in the ViewModel we would introduce a dependency from the ViewModel to the View and to view-specific classes (`TextField`) which again would reduce testability as we would need to run the tests on the JavaFX UI Thread. For this reason we have introduced our own validation support for mvvmFX.
@@ -118,10 +118,13 @@ Validator firstnameValidator = new FunctionBasedValidator(....);
 Validator lastnameValidator = new ObservableRuleBasedValidator();
 
 Validator formValidator = new CompositeValidator();
-formValidator.registerValidator(firstnameValidator, lastnameValidator);
+formValidator.addValidators(firstnameValidator, lastnameValidator);
 ```
 
-# Example
+# Examples
+
+This is how we would implement validation:
+
 ```java
 public class MyViewModel implements ViewModel {
     private StringProperty firstname = new SimpleStringProperty();
@@ -141,7 +144,7 @@ public class MyViewModel implements ViewModel {
         lastnameValidator.addRule(lastname.isNotEmpty(), ValidationMessage.error("Lastname may not be empty"));
 
         formValidator = new CompositeValidator();
-        formValidator.registerValidator(firstnameValidator, lastnameValidator);
+        formValidator.addValidators(firstnameValidator, lastnameValidator);
     }
 
     public StringProperty firstnameProperty() {
@@ -186,3 +189,8 @@ public class MyView implements FxmlView<MyViewModel> {
 }
 ```
 
+Another example of a cross-field-validation can be seen in the code at: 
+https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx/src/test/java/de/saxsys/mvvmfx/utils/validation/crossfieldexample
+
+In our [Contacts example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-contacts) we are using the validation in the dialog to add/edit contacts:
+https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-contacts/src/main/java/de/saxsys/mvvmfx/contacts/ui/contactform
