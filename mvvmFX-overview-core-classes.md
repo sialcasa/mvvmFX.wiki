@@ -1,4 +1,4 @@
-## de.saxsys.mvvmfx
+Package: **de.saxsys.mvvmfx**
 
 This package contains the interfaces and classes that are needed for the basic Model-View-ViewModel pattern.
 
