@@ -13,13 +13,25 @@
 * [SnakeFX](https://github.com/lestard/SnakeFX): A javafx clone of the old mobile phone game 'snake'
 * [Nonogram](https://github.com/lestard/nonogram): A [nonogram](http://en.wikipedia.org/wiki/Nonogram) puzzle game.
 
-#### In more detail
-* [[mvvmFX Components|mvvmFX Components]]
-* [[Dependency Injection|Dependency Injection]]
+#### mvvmFX core
+* [[mvvmFX core classes overview|mvvmFX-overview-core-classes]]
 * [[FluentViewLoader|FluentViewLoader]]
-* [[Testing with TestFX]]
-* [[ListenerManager]]
+* [[Dependency Injection|Dependency Injection]]
+* [[Naming-Conventions]]
+
+#### mvvmFX advanced
 * [[NotificationCenter|NotificationCenter]]
-* [[SizeBindingBuilder|SizeBindingBuilder]]
+* [[Testing with TestFX]]
 * [[Mapping between Model and ViewModel|ModelWrapper]]
 * [[Using mvvmFX views in ListView|ListView-containing-mvvmFX-views]]
+* [[Commands]]
+* [[Validation]]
+* [[Guice details]]
+* [[CDI details]]
+* [[Resourcebundles, I18N|resource-bundles-i18n]]
+* [[Dialogs with MVVM]]
+
+#### Other utilities
+* [[SizeBindingBuilder]]
+* [[ListenerManager]]
+* [[GCVerifier]]
