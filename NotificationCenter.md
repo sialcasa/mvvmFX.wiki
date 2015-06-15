@@ -59,3 +59,44 @@ notificationCenter.publish("someNotification");
 
 notificationCenter.publish("someNotification","arg1",new CustomArgTwo());
 ```
+
+
+### Testing Notifications
+
+In some cases it's not easy to test the sending of notifications, in particular when using the `ViewModel.publish` method. The reason is that we take care that all notifications are send on the JavaFX application thread. The advantage of this guarantee is that in the View you don't have to care about where the notification may be send from. In general the View shouldn't bother about threading. 
+
+The downside of this approach is that in a JUnit test there is typically no JavaFX Application thread running which can lead to exceptions like 'Toolkit not initialized` (see #263) when testing the ViewModel. Additionally it's possible that the test runs *green* even if the notification wasn't send because the assertion is done in the UI-thread after the JUnit thread has already finished. You would need to make the JUnit-Thread waiting for the UI-Thread. 
+
+To simplify this we have developed a `NotificationTestHelper` that you should use in unit tests. The test helper implements the `NotificationObserver` interface and can subscribe notifications. It will record all received notifications and can be used for assertions afterwards:
+
+```java
+public class MyViewModel implements ViewModel {
+    public static final String ACTION_KEY = "my-action";
+
+    public void someAction() {
+        ...
+        publish(ACTION_KEY);
+    }
+}
+
+// unit test
+@Test
+public void testSomething() {
+    // given
+    MyViewModel viewModel = new MyViewModel();
+   
+    NotificationTestHelper helper = new NotificationTestHelper();
+    viewModel.subscribe(MyViewModel.ACTION_KEY, helper);
+  
+    // when
+    viewModel.someAction();
+ 
+    // then
+    assertEquals(1, helper.numberOfReceivedNotifications());
+}
+```
+
+The `NotificationTestHelper` takes care for the handling of the JavaFX Application Thread. Additionally the `numberOfReceivedNotifications` method is a blocking operation that will wait for other actions on the UI-Thread (like the publishing of notifications). 
+
+Additionally you can use the `NotificationTestHelper` to test notifications send from other threads as well. In this case you will need to provide a timeout (in milliseconds) as constructor parameter. The test helper will wait for the given amout of millis until it checks how many notifications where received. 
+
