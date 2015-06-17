@@ -63,11 +63,11 @@ notificationCenter.publish("someNotification","arg1",new CustomArgTwo());
 
 ### Testing Notifications
 
-In some cases it's not easy to test the sending of notifications, in particular when using the `ViewModel.publish` method. The reason is that we take care that all notifications are send on the JavaFX application thread. The advantage of this guarantee is that in the View you don't have to care about where the notification may be send from. In general the View shouldn't bother about threading. 
+When notifications are send with the `ViewModel.publish` method, we are delivering the notification on the JavaFX Application thread to make the handling in the View easier. While this is generally a good approach it can make testing harder because in a JUnit test there is no FX thread. To make testing easy again we are checking if there is a FX thread available to send the notification. This is the case at runtime but not when a JUnit test is executed. When no FX thread is present the notification will be send directly on the same thread that is currently running (the JUnit thead in this case). This way it's easy to subscribe to the message in the unit test and make the needed assertions. 
 
-The downside of this approach is that in a JUnit test there is typically no JavaFX Application thread running which can lead to exceptions like 'Toolkit not initialized` (see #263) when testing the ViewModel. Additionally it's possible that the test runs *green* even if the notification wasn't send because the assertion is done in the UI-thread after the JUnit thread has already finished. You would need to make the JUnit-Thread waiting for the UI-Thread. 
-
-To simplify this we have developed a `NotificationTestHelper` that you should use in unit tests. The test helper implements the `NotificationObserver` interface and can subscribe notifications. It will record all received notifications and can be used for assertions afterwards:
+The downside of this approach is that the handling in the unit test differs slightly from the handling at runtime. In most cases this won't be a problem but maybe in some it is. 
+To be able to test the handling of notifications in a more "realistic" way, i.e. sending and receiving notifications on the FX thread like it is done at runtime, we have included a utility called "**NotificationTestHelper**". 
+The test helper implements the `NotificationObserver` interface and can be used to subscribe to notifications. It will record all received notifications and can be used for assertions afterwards:
 
 ```java
 public class MyViewModel implements ViewModel {
@@ -96,7 +96,7 @@ public void testSomething() {
 }
 ```
 
-The `NotificationTestHelper` takes care for the handling of the JavaFX Application Thread. Additionally the `numberOfReceivedNotifications` method is a blocking operation that will wait for other actions on the UI-Thread (like the publishing of notifications). 
+The `NotificationTestHelper` takes care for the handling of the JavaFX Application Thread. The `numberOfReceivedNotifications` method is a blocking operation that will wait for other actions on the UI-Thread (like the publishing of notifications). 
 
 Additionally you can use the `NotificationTestHelper` to test notifications send from other threads as well. In this case you will need to provide a timeout (in milliseconds) as constructor parameter. The test helper will wait for the given amout of millis until it checks how many notifications where received. 
 
