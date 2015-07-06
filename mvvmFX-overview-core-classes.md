@@ -22,7 +22,7 @@ This annotation is used to tell the mvvmFX framework to inject the corresponding
 
 The typical usage can be seen in this example:
 
-```
+```java
 public class PersonView implements FxmlView<PersonViewModel> {
     @InjectViewModel
     private PersonViewModel viewModel;
