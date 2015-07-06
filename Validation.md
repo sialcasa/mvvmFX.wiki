@@ -192,5 +192,5 @@ public class MyView implements FxmlView<MyViewModel> {
 Another example of a cross-field-validation can be seen in the code at: 
 https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx/src/test/java/de/saxsys/mvvmfx/utils/validation/crossfieldexample
 
-In our [Contacts example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-contacts) we are using the validation in the dialog to add/edit contacts:
-https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-contacts/src/main/java/de/saxsys/mvvmfx/contacts/ui/contactform
+In our [Contacts example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/contacts-example) we are using the validation in the dialog to add/edit contacts:
+https://github.com/sialcasa/mvvmFX/tree/develop/examples/contacts-example/src/main/java/de/saxsys/mvvmfx/examples/contacts/ui/contactform
