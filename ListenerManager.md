@@ -4,7 +4,7 @@ This class is used for housekeeping of listeners. If you have an element which r
 
 You can use the Interface `ICleanable` to make your element cleanable. You should call the clean function of the element, when you remove it from the scene graph / throw it away. 
 
-```
+```java
 public class CustomPane extends Pane implements ICleanable{
 
     @Inject
