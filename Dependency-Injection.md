@@ -10,45 +10,50 @@ MvvmFX supports CDI and Guice as dependency injection frameworks out of the box.
 #### CDI/Weld Support
 
 There is an [mvvmFX extension for CDI](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-cdi) available. To add CDI support you need to add the maven dependency:
-    
-    <dependency>
-        <groupId>de.saxsys</groupId>
-        <artifactId>mvvmfx-cdi</artifactId>
-        <version>${mvvmfx-version}</version>
-    </dependency>
-    
+
+```xml    
+<dependency>
+    <groupId>de.saxsys</groupId>
+    <artifactId>mvvmfx-cdi</artifactId>
+    <version>${mvvmfx-version}</version>
+</dependency>
+```    
+		
 This uses JBoss Weld as CDI implementation. 
 
 Your application class should extend from `de.saxsys.mvvmfx.cdi.MvvmfxCdiApplication`.
 
 Example:
 
+```java
+public class Starter extends MvvmfxCdiApplication{
 
-    public class Starter extends MvvmfxCdiApplication{
-
-        public static void main(String...args){
-            launch(args);
-        }
-    
-        @Override
-        public void startMvvmfx(Stage stage){
-           // your code to initialize the view.
-        }
+    public static void main(String...args){
+        launch(args);
     }
+
+    @Override
+    public void startMvvmfx(Stage stage){
+       // your code to initialize the view.
+    }
+}
+```
     
-Another example can be seen at [mvvmfx-cdi-starter](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-cdi-starter).
+Another example can be seen at [welcome-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mini-examples/welcome-example).
 
 
 #### Guice Support
 
 There is an [mvvmFX extension for Guice](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-guice) available. To add Guice support you need to add the maven dependency:
 
-    <dependency>
-        <groupId>de.saxsys</groupId>
-        <artifactId>mvvmfx-guice</artifactId>
-        <version>${mvvmfx-version}</version>
-    </dependency>
-    
+```xml
+<dependency>
+    <groupId>de.saxsys</groupId>
+    <artifactId>mvvmfx-guice</artifactId>
+    <version>${mvvmfx-version}</version>
+</dependency>
+```    
+		
 This extension is based on [fx-guice](https://github.com/cathive/fx-guice). 
 
 
@@ -56,29 +61,30 @@ Your application class should extend from `de.saxsys.mvvmfx.guice.MvvmfxGuiceApp
 
 Example:
 
+```java
+public class Starter extends MvvmfxGuiceApplication {
 
-    public class Starter extends MvvmfxGuiceApplication {
-
-        public static void main(final String[] args) {
-            launch(args);
-        }
-
-        @Override
-        public void startMvvmfx(final Stage stage) throws Exception {
-            // your code to initialize the view
-        }
+    public static void main(final String[] args) {
+        launch(args);
     }
 
+    @Override
+    public void startMvvmfx(final Stage stage) throws Exception {
+        // your code to initialize the view
+    }
+}
+```
+
     
-Another example can be seen at [mvvmfx-guice-starter](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-guice-starter).
+Another example can be seen at [welcome-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mini-examples/welcome-example).
 
 #### Other Dependency Injection Frameworks
 
-To plug in other dependency injection frameworks you have to use the [`MvvmFX.setCustomDependencyInjector`](https://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/MvvmFX.html#setCustomDependencyInjector-javafx.util.Callback-) method to set a callback of type `javafx.util.Callback<Class<?>,Object>`. 
+To plug in other dependency injection frameworks you have to use the [`MvvmFX.setCustomDependencyInjector`](https://sialcasa.github.io/mvvmFX/javadoc/1.3.0/mvvmfx/de/saxsys/mvvmfx/MvvmFX.html#setCustomDependencyInjector-javafx.util.Callback-) method to set a callback of type `javafx.util.Callback<Class<?>,Object>`. 
 
 This callback gets a class type as parameter and has to return an instance of the given type. Your implementation of this callback should return an instance that is created and managed by your dependency injection framework. This callback will be called when a fxml file is loaded to get an instance of the specified Code-Behind class (specified by the `controller` attribute).
 
-The integration of DI frameworks can be seen in the [books-example](https://github.com/sialcasa/mvvmFX/blob/develop/examples/mvvmfx-books-example/src/main/java/de/saxsys/mvvmfx/examples/books/App.java#L41) where the the DI library [EasyDI](https://github.com/lestard/EasyDI) is used. Other examples for EasyDI can be found [here](https://github.com/lestard/SnakeFX/blob/master/src/main/java/eu/lestard/snakefx/Launcher.java#L41) and [here](https://github.com/lestard/nonogram/blob/master/src/main/java/eu/lestard/nonogram/Launcher.java#L22).
+The integration of DI frameworks can be seen in the [books-example](https://github.com/sialcasa/mvvmFX/blob/develop/examples/books-example/src/main/java/de/saxsys/mvvmfx/examples/books/App.java#L41) where the the DI library [EasyDI](https://github.com/lestard/EasyDI) is used. Other examples for EasyDI can be found [here](https://github.com/lestard/SnakeFX/blob/master/src/main/java/eu/lestard/snakefx/Launcher.java#L41) and [here](https://github.com/lestard/nonogram/blob/master/src/main/java/eu/lestard/nonogram/Launcher.java#L22).
 
 #### No Dependency Injection
 
