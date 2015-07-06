@@ -12,30 +12,32 @@ This tutorial shows how to implement a simple helloWorld application with mvvmFX
 At first we create a maven project for the example. In the POM.xml file we add
 the dependency to mvvmFX and change the java version.
 
-    <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-        <modelVersion>4.0.0</modelVersion>
-        <groupId>de.saxsys</groupId>
-        <artifactId>mvvmfx-helloworld</artifactId>
-        <version>1.1.0</version>
-        <name>HelloWorld Example</name>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>de.saxsys</groupId>
+    <artifactId>mvvmfx-helloworld</artifactId>
+    <version>1.1.0</version>
+    <name>HelloWorld Example</name>
 
-        <properties>
-            <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-            <maven.compiler.source>1.8</maven.compiler.source>
-            <maven.compiler.target>1.8</maven.compiler.target>
-        </properties>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+    </properties>
 
-        <dependencies>
-            <dependency>
-                <groupId>de.saxsys</groupId>
-                <artifactId>mvvmfx</artifactId>
-                <version>1.1.0</version>
-            </dependency>
-        </dependencies>
+    <dependencies>
+        <dependency>
+            <groupId>de.saxsys</groupId>
+            <artifactId>mvvmfx</artifactId>
+            <version>1.1.0</version>
+        </dependency>
+    </dependencies>
 
-    </project>
+</project>
+```
 
 In addition we have to create the typical maven folder structure like this:
 - src/main/java
@@ -48,17 +50,19 @@ In this example we use the package `de.saxsys.jfx.mvvmfx.helloworld`.
 We name the class `Starter` and add a main method. Additionally we extend from `javafx.application.Application` to define the entry point
 into our JavaFX application.
 
-    public class Starter extends Application{
-        public static void main(String...args){
-            Application.launch(args);
-        }
-
-        @Override
-        public void start(Stage stage){
-            stage.setTitle("Hello World Application");
-            stage.show();
-        }
+```java
+public class Starter extends Application{
+    public static void main(String...args){
+        Application.launch(args);
     }
+
+    @Override
+    public void start(Stage stage){
+        stage.setTitle("Hello World Application");
+        stage.show();
+    }
+}
+```
 
 This easy example can already be started. An empty window is shown with
 "Hello World Application" in the title bar.
@@ -90,8 +94,10 @@ but we are coming back here in a view minutes. We name this class `HelloWorldVie
 and implement the interface `de.saxsys.mvvmfx.ViewModel`. In this class later we will
 implement the view specific logic but in the first place we let this class be empty.
 
-    public class HelloWorldViewModel implements ViewModel {
-    }
+```java
+public class HelloWorldViewModel implements ViewModel {
+}
+```
 
 #### View
 
@@ -102,12 +108,13 @@ and ViewModel is established. In this example we implement the interface `Initia
 This interface is part of JavaFX and requires you to implement a method `initialize`
 that will be called after the view is completely loaded.
 
-    public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializable {
-        @Override
-        public void initialize(URL url, ResourceBundle resourceBundle) {
-        }
+```java
+public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializable {
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
     }
-
+}
+```
 
 #### FXML
 
@@ -130,21 +137,23 @@ At first we add a label with the text "HelloWorld" and put it into a VBox.
 It's important that we add a reference to our View class with the **fx:controller**
 attribute.
 
-    <?xml version="1.0" encoding="UTF-8"?>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
 
-    <?import javafx.geometry.*?>
-    <?import javafx.scene.control.*?>
-    <?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-    <VBox xmlns:fx="http://javafx.com/fxml" alignment="CENTER"
-    	fx:controller="de.saxsys.mvvmfx.jfx.helloworld.HelloWorldView">
-      <children>
-        <Label text="Hello World" />
-      </children>
-      <padding>
-        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-      </padding>
-    </VBox>
+<VBox xmlns:fx="http://javafx.com/fxml" alignment="CENTER"
+	fx:controller="de.saxsys.mvvmfx.jfx.helloworld.HelloWorldView">
+  <children>
+    <Label text="Hello World" />
+  </children>
+  <padding>
+    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+  </padding>
+</VBox>
+```
 
 ### 4. Edit Starter and load the mvvmFX view.
 
@@ -154,16 +163,18 @@ The `FluentViewLoader` class gets the view class as parameter and returns
 a so called `ViewTuple`. This is a wrapper class that contains the loaded
 View class /CodeBehind, the viewModel and the root element of FXML file.
 
-    @Override
-    public void start(Stage stage){
-        stage.setTitle("Hello World Application");
+```java
+@Override
+public void start(Stage stage){
+    stage.setTitle("Hello World Application");
 
-        ViewTuple<HelloWorldView, HelloWorldViewModel> viewTuple = FluentViewLoader.fxmlView(HelloWorldView.class).load();
+    ViewTuple<HelloWorldView, HelloWorldViewModel> viewTuple = FluentViewLoader.fxmlView(HelloWorldView.class).load();
 
-        Parent root = viewTuple.getView();
-        stage.setScene(new Scene(root));
-        stage.show();
-    }
+    Parent root = viewTuple.getView();
+    stage.setScene(new Scene(root));
+    stage.show();
+}
+```
 
 ### 5. Edit the ViewModel
 
@@ -176,28 +187,32 @@ In the ViewModel we add a *StringProperty* named "helloMessage" with the initial
 value "Hello World" together with the getters and setters according to the
 JavaFX bean conventions.
 
-    public class HelloWorldViewModel implements ViewModel {
+```java
+public class HelloWorldViewModel implements ViewModel {
 
-        private StringProperty helloMessage = new SimpleStringProperty("Hello World");
+    private StringProperty helloMessage = new SimpleStringProperty("Hello World");
 
-        public StringProperty helloMessage(){
-            return helloMessage;
-        }
-
-        public String getHelloMessage(){
-            return helloMessage.get();
-        }
-
-        public void setHelloMessage(String message){
-            helloMessage.set(message);
-        }
+    public StringProperty helloMessage(){
+        return helloMessage;
     }
+
+    public String getHelloMessage(){
+        return helloMessage.get();
+    }
+
+    public void setHelloMessage(String message){
+        helloMessage.set(message);
+    }
+}
+```
 
 The connection between the label in the FXML file and the StringProperty in the ViewModel
 is done in the View class. To do this we need to add an attribute **fx:id** to the label
 in the FXML file.
 
-	  <Label fx:id="helloLabel"/>
+```xml
+<Label fx:id="helloLabel"/>
+```
 
 >**Please note:** In fxml there are the attributes "id" and "fx:id" with different meanings.
 The "id" attribute without the "fx" namespace prefix is mainly used for styling with CSS.
@@ -219,19 +234,21 @@ ViewModel type (in our case `HelloWorldViewModel`) and add the mvvmFX specific a
 `de.saxsys.mvvmfx.InjectViewModel`. No our framework can do the work and provide you the
 ViewModel instance you need:
 
-    public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializable  {
+```java
+public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializable  {
 
-        @FXML
-        private Label helloLabel;
+    @FXML
+    private Label helloLabel;
 
-        @InjectViewModel
-        private HelloWorldViewModel viewModel;
+    @InjectViewModel
+    private HelloWorldViewModel viewModel;
 
-        @Override
-        public void initialize(URL url, ResourceBundle resourceBundle) {
-            helloLabel.textProperty().bind(viewModel.helloMessage());
-        }
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        helloLabel.textProperty().bind(viewModel.helloMessage());
     }
+}
+```
 
 In the initialize method we use **Data-Binding** to connect the label and the ViewModel:
 The line `helloLabel.textProperty().bind(viewModel.helloMessage());` means that
@@ -243,7 +260,7 @@ The initial value of the property in the ViewModel was "Hello World" so this val
 will be visible in the UI at the moment.
 
 You can find the complete code of this example under:
-[mvvmfx-helloworld](../../mvvmfx/tree/develop/examples/mvvmfx-helloworld)
+[helloworld](../../mvvmfx/tree/develop/examples/mini-examples/helloworld)
 
 There is also a variant of this example that doesn't use FXML but the classical
-java-code way of creating UIs here: [mvvmfx-helloworld-without-fxml](../../mvvmfx/tree/develop/examples/mvvmfx-helloworld-without-fxml)
+java-code way of creating UIs here: [helloworld-without-fxml](../../mvvmfx/tree/develop/examples/mini-examples/helloworld-without-fxml)
