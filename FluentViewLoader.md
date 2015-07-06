@@ -1,6 +1,6 @@
 ## de.saxsys.mvvmfx.FluentViewLoader
 
-The `FluentViewLoader` class provides a fluent API to load views. You can use it for both [FxmlView](http://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/FxmlView.html)s and [JavaView](http://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/JavaView.html)s. The result of the loading is a [ViewTuple](http://sialcasa.github.io/mvvmFX/javadoc/1.1.0/mvvmfx/de/saxsys/mvvmfx/ViewTuple.html) that contains the loaded codeBehind, viewModel and the root element. 
+The `FluentViewLoader` class provides a fluent API to load views. You can use it for both [FxmlView](http://sialcasa.github.io/mvvmFX/javadoc/1.3.0/mvvmfx/de/saxsys/mvvmfx/FxmlView.html)s and [JavaView](http://sialcasa.github.io/mvvmFX/javadoc/1.3.0/mvvmfx/de/saxsys/mvvmfx/JavaView.html)s. The result of the loading is a [ViewTuple](http://sialcasa.github.io/mvvmFX/javadoc/1.3.0/mvvmfx/de/saxsys/mvvmfx/ViewTuple.html) that contains the loaded codeBehind, viewModel and the root element. 
 
 ### Load a fxml based view
 
@@ -30,4 +30,4 @@ ViewTuple viewTuple = FluentViewLoader.fxmlView(MyViewClass.class).resourceBundl
 Parent root = viewTuple.getView();
 ```
 
-There are other parameters for special use cases like creating a custom controll with the fx:root-Element. This can be seen in the Example [helloworld-fx-root-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mvvmfx-fx-root-example). 
+There are other parameters for special use cases like creating a custom controll with the fx:root-Element. This can be seen in the Example [helloworld-fx-root-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mini-examples/fx-root-example). 
