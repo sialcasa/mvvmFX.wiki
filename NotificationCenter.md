@@ -10,7 +10,7 @@ Sometimes you want to trigger something in the View from the ViewModel. For this
 `ViewModel#publish` and `ViewModel#subscribe`
 
 
-```
+```java
 public class MyViewModel implements ViewModel {
     public void someAction() {
 	publish(PersonLoginViewModelNotifications.OK.getId(), PersonLoginViewModelNotifications.OK.getMessage());
@@ -32,7 +32,7 @@ public class MyView implements FxmlView<ViewModel> {
 ```
 
 #####Listen globally for a notification####
-```
+```java
 @Inject
 private NotificationCenter notificationCenter;
 
@@ -49,7 +49,7 @@ notificationCenter.subscribe("someNotification",
 	);
 ```
 ##### Send a notification #####
-```
+```java
 @Inject
 private NotificationCenter notificationCenter;
 
