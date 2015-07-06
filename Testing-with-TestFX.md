@@ -26,7 +26,7 @@ public class MyTest extends GuiTest {
 
 This can be seen in the [books-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/books-example/src/test/java/de/saxsys/mvvmfx/examples/books/BooksExampleIT.java). It uses [EasyDI](https://github.com/lestard/EasyDI) as dependency injection library.
 
-```
+```java
 public class MyTest extends GuiTest {
     @Override
     public Parent getRootNode(){
@@ -48,7 +48,7 @@ public class MyTest extends GuiTest {
 When using the [mvvmfx-cdi](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-cdi) or [mvvmfx-guice](https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-guice) package for your application, the setup of the dependency injection framework is done in a special application class. For testing the application with TestFX you need to 
 configure the TestFX testrunner to use your application class instead of creating one on its own. This is only possible in newer beta releases of TestFX. In the [contacts-example](https://github.com/sialcasa/mvvmFX/blob/develop/examples/contacts-example/src/test/java/de/saxsys/mvvmfx/examples/contacts/AppTestFxIT.java) we have an example TestFX test case that uses the 4.0.0-SNAPSHOT version of TestFX.
 
-```
+```java
 public class MyTest extends FxRobot {
     @Before
     public void setupApp() throws Exception{
