@@ -2,7 +2,7 @@ __de.saxsys.mvvmfx.utils.sizebinding.SizeBindingBuilder__
 
 We often had the case, that an element should have the same size or at least the width of another element. You would have to do it on this way:
 
-```
+```java
 ScrollPane a = new ScrollPane();
 VBox b = new VBox();
 
@@ -14,7 +14,7 @@ a.maxheightProperty().bind(b.heightProperty());
 
 With the SizeBindingBuilder class you can do things like:
 
-```
+```java
 SizeBindingBuilder.bindSize().from(a).to(b);
 
 SizeBindingBuilder.unbindSize().of(b);
