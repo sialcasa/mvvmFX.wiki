@@ -6,7 +6,7 @@ The `FluentViewLoader` class provides a fluent API to load views. You can use it
 
 For views that extend from `de.saxsys.mvvmfx.FxmlView`:
 
-```
+```java
 ViewTuple viewTuple = FluentViewLoader.fxmlView(MyViewClass.class).load();
 
 Parent root = viewTuple.getView();
@@ -15,7 +15,7 @@ Parent root = viewTuple.getView();
 ### Load a java based view
 For views that extend from `de.saxsys.mvvmfx.JavaView`:
 
-```
+```java
 ViewTuple viewTuple = FluentViewLoader.javaView(MyViewClass.class).load();
 
 Parent root = viewTuple.getView();
@@ -23,7 +23,7 @@ Parent root = viewTuple.getView();
 
 ### Load a view with a ResourceBundle
 
-```
+```java
 ResourceBundle resources = ...;
 ViewTuple viewTuple = FluentViewLoader.fxmlView(MyViewClass.class).resourceBundle(resources).load();
 
