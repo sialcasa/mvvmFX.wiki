@@ -19,7 +19,7 @@ the dependency to mvvmFX and change the java version.
     <modelVersion>4.0.0</modelVersion>
     <groupId>de.saxsys</groupId>
     <artifactId>mvvmfx-helloworld</artifactId>
-    <version>1.1.0</version>
+    <version>1.3.0</version>
     <name>HelloWorld Example</name>
 
     <properties>
@@ -32,7 +32,7 @@ the dependency to mvvmFX and change the java version.
         <dependency>
             <groupId>de.saxsys</groupId>
             <artifactId>mvvmfx</artifactId>
-            <version>1.1.0</version>
+            <version>1.3.0</version>
         </dependency>
     </dependencies>
 
