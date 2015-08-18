@@ -32,18 +32,30 @@ public void initialize(){
     bookList.setItems(viewModel.booksProperty());
 
     ViewListCellFactory<BookListItemViewModel> cellFactory =
-        new CachedViewModelCellFactory<>(viewModel 
-            -> FluentViewLoader.fxmlView(BookListItemView.class).viewModel(viewModel).load());
+        CachedViewModelCellFactory.createForFxmlView(BookListItemView.class));
 		
     bookList.setCellFactory(cellFactory);
     ...
 }
 ```
 
-The `CachedViewModelCellFactory` takes a lambda as argument. The function has the singature `Callback<VM, ViewTuple<V, VM>>` where `V` is the generic type of the View (`BookListItemView` in our example) and `VM` is the generic type of the ViewModel (`BookListItemViewModel`). 
-This means the function takes an instance of a viewModel as argument and returns a `ViewTuple`. With the `.viewModel()` method of the `FluentViewLoader` we reuse the given viewModel argument for loading the View in the lambda. 
+The `createForFxmlView` factory method takes the class type of the fxml view as argument. This code will fit for most usecases. Of cause there is also a `createForJavaView` factory method that is used for Views created with pure Java code without fxml.
 
-The `CachedViewModelCellFactory` has an internal caching mechanism that is useful because the `ListView` will call the CellFactory multiple times for the same items. 
+If you need more control over the loading process (f.e. providing a custom resourceBundle) you can use 
+the factory method `create`.
+
+See this example which is basically equivalent to the one above:
+
+```java
+ViewListCellFactory<BookListItemViewModel> cellFactory =
+        CachedViewModelCellFactory.create(
+            vm -> FluentViewLoader.fxmlView(BookListItemView.class).viewModel(vm).load());
+```
+
+This method takes a function as argument. The function has the singature `Callback<VM, ViewTuple<V, VM>>` where `V` is the generic type of the View (`BookListItemView` in our example) and `VM` is the generic type of the ViewModel (`BookListItemViewModel`). 
+This means the function takes an instance of a viewModel as argument and returns a `ViewTuple`. With the `.viewModel()` method of the `FluentViewLoader` we are reusing the given viewModel argument for loading the View in the lambda. 
+
+The `CachedViewModelCellFactory` has an internal caching mechanism that is useful because the `ListView` will call the CellFactory multiple times for the same items. In this case we are only loading the View a single time and return the already loaded instances afterwards.
 
 [CellFactory]: http://docs.oracle.com/javase/8/javafx/api/javafx/scene/control/ListView.html#cellFactoryProperty--
 
