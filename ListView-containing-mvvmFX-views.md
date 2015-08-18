@@ -39,7 +39,7 @@ public void initialize(){
 }
 ```
 
-The `createForFxmlView` factory method takes the class type of the fxml view as argument. This code will fit for most usecases. Of cause there is also a `createForJavaView` factory method that is used for Views created with pure Java code without fxml.
+The `createForFxmlView` factory method takes the class type of the fxml view as argument. This code will fit for most usecases. Of cause there is also a `createForJavaView` factory method that is used for Views created with pure Java code without fxml. (Notice: This factory method is introduced in version 1.4.0 of mvvmFX. In previous versions you will have to use the method described below)
 
 If you need more control over the loading process (f.e. providing a custom resourceBundle) you can use 
 the factory method `create`.
