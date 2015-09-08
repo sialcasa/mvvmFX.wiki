@@ -103,3 +103,20 @@ To combine this with your dependency injection framework you need to tell the FX
 ### Do I need Dependency Injection to use mvvmFX?
 
 No, while dependency injection has many advantages you aren't forced to use it. MvvmFX can be used without dependency injection frameworks. 
+
+
+### Injecting ViewModels with @InjectViewModel vs. @Inject
+
+There is a special annotation `@InjectViewModel` that is used to inject the ViewModel into the View. When using CDI or Guice the developer could be tempted to use `@Inject` instead. 
+This is wrong. **Always use @InjectViewModel to inject the ViewModel into the View, not @Inject**.
+The reason is that internally we are doing some special checks and logic before we inject the ViewModel into the View that can't be done when `@Inject` is used:
+
+- Check for the correct type of the ViewModel for a View. If the Type doesn't match a meaningful exception will be thrown.
+- [ResourceBundles](https://github.com/sialcasa/mvvmFX/wiki/resource-bundles-i18n#injection-of-resourcebundles) are only injected into the ViewModel when it is itself injected via `@InjectViewModel`.
+- When loading a View via `FluentViewLoader` an existing ViewModel instance can be provided (for example `FluentViewLoader.fxmlView(MyView.class).viewModel(myViewModelInstance).load()`). This existing ViewModel instance can only be injected via `@InjectViewModel`.
+
+Even when using `@InjectViewModel` the ViewModel instance is still managed by the DI framework as we are internally taking the instance from the DI. This means that inside of the ViewModel you can inject other dependencies via `@Inject` like with any other class. 
+
+Another aspect that should be keeped in mind is lifecycle methods: When using `@InjectViewModel`, the ViewModel instance will **not** be available in a post-construct method (annotated with `@PostConstruct`). Instead you should do your initialization logic in the `initialize` method that is suggested by standard JavaFX behaviour. 
+
+
