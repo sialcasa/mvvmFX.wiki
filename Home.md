@@ -32,6 +32,7 @@
 * [[Dialogs with MVVM]]
 
 #### Other utilities
+* [[JfxTestRunner]]
 * [[SizeBindingBuilder]]
 * [[ListenerManager]]
 * [[GCVerifier]]
