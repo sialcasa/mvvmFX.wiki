@@ -32,7 +32,7 @@
 * [[Dialogs with MVVM]]
 
 #### Other utilities
-* [[JfxTestRunner]]
+* [[JfxRunner - JUnit tests with JavaFX application thread|JfxRunner]]
 * [[SizeBindingBuilder]]
 * [[ListenerManager]]
 * [[GCVerifier]]
