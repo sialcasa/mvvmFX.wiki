@@ -1,5 +1,5 @@
-#### ModelWrapper (BETA)
-**de.saxsys.mvvmfx.utils.mapping.ModelWrapper**
+## ModelWrapper (BETA)
+**package:** *de.saxsys.mvvmfx.utils.mapping*
 
 A helper class that can be used to simplify the mapping between the ViewModel and the Model for use cases where a
 typical CRUD functionality is needed and there is no big difference between the structure of the model class and the
@@ -210,7 +210,7 @@ method of the ModelWrapper in the accessor methods. When the View binds itselfs 
 
 **Note** that we have added an additional argument of type string as first parameter. This is an *Identifier* for the field. This is needed because it is possible that the accessor method is invoked multiple times and we have to take care to not create new Properties every time but instead return the same Property when the method is called a second time.
 
-## Dirty-Flag, Different-Flag
+### Dirty-Flag, Different-Flag
 In some use cases you like to know if some values where changed by the user or not. This can be done with the observable boolean values `dirtyProperty` and `differentProperty` that the ModelWrapper provides.
 
 **Dirty-Flag**
