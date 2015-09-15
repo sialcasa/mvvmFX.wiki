@@ -21,7 +21,7 @@ new DelegateCommand(() -> new Action() {
 });
 ```
 
-###### Executable conditions
+##### Executable conditions
 In some cases a Command isn't executable under specific conditions. A typical use case is a form that has an OK button that can only be pressed when there is no validation error in the form. For this purpose every command has a `executableProperty` that can be used to bind the `disabledProperty` of the button. 
 
 To define under which conditions a command is executable you have to provide an `ObservableBooleanValue` to the constructor. If no such argument is used then the command is always executable.
@@ -38,7 +38,7 @@ new DelegateCommand(() -> new Action() {
 },condition);
 ```
 
-###### Run in background
+##### Run in background
 Normally a `DelegateCommand` is executed on the same thread as it is triggered from which typically will be the JavaFX thread. This is convenient for small actions. The drawback of this approach is that long-running actions will block the UI. For this use cases you can provide an additional constructor argument of type `boolean` to define whether the command should be executed in the background (in a new thread). In this case the command will take care for the updating of the `runningProperty` on the UI thread. You can use the whole `Task` interface in the implementation of the action method, because the `Action` is an extension of `Task`, .
 
 ```java
