@@ -1,4 +1,5 @@
-# Validation aspects and the problem with existing libraries
+## Validation aspects and the problem with existing libraries
+**package:** *de.saxsys.mvvmfx.utils.validation*
 
 Validation is an important issue in most applications. In the JavaFX world there are some libraries available that provide support for validation, for example [ControlsFX](http://controlsfx.bitbucket.org/org/controlsfx/validation/ValidationSupport.html). 
 
@@ -15,43 +16,43 @@ validationSupport.addValidators(textField, Validator.createEmptyValidator("Text 
 
 Using mvvmFX, where should this code be placed? The `textField` is part of the View. But the View shouldn't know the validation logic (`createEmptyValidator`). If we would place this code in the View we couldn't easily test the validation logic. On the other hand if we would put this code in the ViewModel we would introduce a dependency from the ViewModel to the View and to view-specific classes (`TextField`) which again would reduce testability as we would need to run the tests on the JavaFX UI Thread. For this reason we have introduced our own validation support for mvvmFX.
 
-# mvvmFX validation overview and terminology
+### mvvmFX validation overview and terminology
 All validation classes of mvvmFX are located in the package (and subpackages of) `de.saxsys.mvvmfx.utils.validation`.
 
-### Validator
+#### Validator
 We have different types of validators that all implement the interface `Validator`. 
 Validators are part of the **ViewModel** layer. Validators are containing the validation logic. 
 Typically you will have a validator instance for each field in you viewModel resp. each control in your view.
 
-### ValidationStatus
+#### ValidationStatus
 Each `Validator` has a `ValidationStatus` object that can be optained with the `Validator.getValidationStatus()` method. The `ValidationStatus` represents the current state of the validation. It has a boolean property `valid` and observable lists for error/warning messages. 
 The `ValidationStatus` object is reactive, which means that it's content will be updated automatically after a (re-)validation was executed. 
 
 The ViewModel should provide the `ValidationStatus` for each validator/field/control to the View. The View can access the status without knowing what valdiator lays behind this status. If the status changes the view can update itself accordingly. 
 
-### ValidationMessage
+#### ValidationMessage
 The `ValidationStatus` contains observable lists of `ValidationMessage`s. A `ValidationMessage` is an immutable class containing a string message and a `Severity`. `Severity` is an enum with two constants: `WARNING` and `ERROR`.
 
-### ValidationVisualizer
+#### ValidationVisualizer
 In the View we need a component that can visualize validation errors. This is the task for implementations of `ValidationVisualizer`. The View can instantiate a visualizer and use it to "connect" the `ValidationStatus` from the ViewModel with the input control in the View. This is done with the method `initVisualization` which takes the status and the `Control` as arguments (and a optional third parameter to determine if the field is mandatory or not). The visualizer will decorate the control when the status is updated. 
 
-### ValidationVisualizerBase
+#### ValidationVisualizerBase
 The `ValidationVisualizerBase' class implements the `ValidationVisualizer` interface and is used to simplify the implementation of custom Visualizers. It takes care for the management of the ValidationStatus (like handling listeners for the observable lists of messages in the `ValidationStatus` object). An implementor of a custom visualizer only needs to define how a single messages should be displayed and how a mandatory field should be decorated. 
 
-### ControlsFxVisualizer
+#### ControlsFxVisualizer
 At the moment we are providing an implementation of `ValidationVisualizer` that uses the ControlsFX library for decoration of error messages. 
 **Please Note:** To use the `ControlsFxVisualizer` you need to add the ControlsFX library to the classpath of the application. Otherwise you will get `NoClassDefFoundError`s and `ClassNotFoundException`s.
 
 ---
 
-# Validator implementations
+### Validator implementations
 At the moment we provide 3 implementations of the `Validator` interface that can be used for different use cases:
 
-### FunctionBasedValidator
+#### FunctionBasedValidator
 The `FunctionBasedValidator<T>` is used for simple use cases. An instance of this validator is connected to a single observable value that should be validated. This validator has a generic type `<T>` that
 is the type of the observable. There are two "flavours" of the `FunctionBasedValidator`:
 
-#### Using a Predicate<T>:
+##### Using a Predicate<T>:
 You can provide a `Predicate<T>` and a `ValidationMessage`as parameters. The predicate has to return `true` when the given input value is *valid*, otherwise `false`. When the predicate returns `true` the given validation message will be present in the `ValidationStatus` of this validator. 
 
 ```java
@@ -62,7 +63,7 @@ Predicate<String> predicate = input -> input != null &% ! input.trim().isEmpty()
 firstnameValidator = new FunctionBasedValidator<>(firstname, predicate, ValidationMessage.error("May not be empty!");
 ```
 
-#### Using a Function<T, ValidationMessage>:
+##### Using a Function<T, ValidationMessage>:
 You can provide a Function as parameter, that returns a `ValidationMessage` for a given input value. The returned validation message will be present in the validation status. If the input value is valid, the function has to return `null`.
 
 ```java
@@ -81,7 +82,7 @@ Function<String,ValidationMessage> function = input -> {
 
 firstnameValidator = new FunctionBasedValidator<>(firstname, function);
 ```
-### ObservableRuleBasedValidator
+#### ObservableRuleBasedValidator
 
 For more complex validation logic you can use the `ObservableRuleBasedValidator`. This validator is *not* connected with a single field. Instead you can add *Rules* to the validator. A "rule" consists of an observable boolean value and a validation message. When a rule is violated (the observable evaluates to `false`) the given message is present in the validation status.
 
@@ -105,7 +106,7 @@ passwordValidator.addRule(rule2, ValidationMessage.error("Please enter the passw
 passwordValidator.addRule(rule3, ValidationMessage.error("Both passwords need to be the same"));
 ```
 
-### CompositeValidator
+#### CompositeValidator
 The `CompositeValidator` is used to compose other validators. The `ValidationStatus` of this validator will
 contain all messages from all sub-validators. It will be only *valid* when all sub-validators are *valid*.
 
@@ -121,7 +122,7 @@ Validator formValidator = new CompositeValidator();
 formValidator.addValidators(firstnameValidator, lastnameValidator);
 ```
 
-# Examples
+### Examples
 
 This is how we would implement validation:
 
