@@ -1,5 +1,5 @@
 ## Commands (BETA)
-**package de.saxsys.mvvmfx.utils.commands**
+**package:** *de.saxsys.mvvmfx.utils.commands*
 
 With Commands you can encapsulate actions that can be triggered from the View. The command itself is defined in the ViewModel. Every command has a property `isExecutable`, `isRunning` and `getProgress`. The View can use these properties to visualize the state of an action. For example when an action is not executable at the moment a button can be set to "disabled". 
 
