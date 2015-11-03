@@ -16,6 +16,7 @@
 #### mvvmFX core
 * [[mvvmFX core classes overview|mvvmFX-overview-core-classes]]
 * [[FluentViewLoader|FluentViewLoader]]
+* [[Scopes|Scopes]]
 * [[Dependency Injection|Dependency Injection]]
 * [[Naming-Conventions]]
 
