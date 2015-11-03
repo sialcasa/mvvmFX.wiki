@@ -1,7 +1,7 @@
-`public class PersonMasterDetailScope implements Scope {
-	public ObjectProperty<Person> displayedPerson = ...
+`public class PersonMasterDetailScope implements Scope {`
+	`public ObjectProperty<Person> displayedPerson = ...`
 
-}`
+`}`
 
 `public class PersonMasterViewModel implements ViewModel {
 	
