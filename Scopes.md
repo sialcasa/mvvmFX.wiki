@@ -21,8 +21,8 @@ public class PersonMasterViewModel implements ViewModel {
 	PersonMasterViewModel(){
 		//get a scope for this ID. If it already exists in the storage you get it,
 		//if not, it get's created, stored in the storage and the `Scope` gets returned
-		scope2 = ScopeStorage.get(TestScope.class, "myId");
-		scope3 = ScopeStorage.get(TestScope.class, "myId");
+		scope2 = ScopeStorage.get(TestScope.class, "myId1");
+		scope3 = ScopeStorage.get(TestScope.class, "myId2");
 }
 ```
 
