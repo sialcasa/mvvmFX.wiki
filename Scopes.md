@@ -1,12 +1,9 @@
-`
-public class PersonMasterDetailScope implements Scope {
+`public class PersonMasterDetailScope implements Scope {
 	public ObjectProperty<Person> displayedPerson = ...
 
-}
-`
+}`
 
-`
-public class PersonMasterViewModel implements ViewModel {
+`public class PersonMasterViewModel implements ViewModel {
 	
 	@InjectScope
 	private TestScope scope;
@@ -18,11 +15,9 @@ public class PersonMasterViewModel implements ViewModel {
 		scope.displayedPerson.bind(selectedPerson);
 	        ...
 	}	
-}
-`
+}`
 
-`
-public class PersonDetailViewModel implements ViewModel {
+`public class PersonDetailViewModel implements ViewModel {
 	
 	@InjectScope
 	private TestScope scope;
@@ -34,5 +29,4 @@ public class PersonDetailViewModel implements ViewModel {
 		scope.displayedPerson.addListener((b,o,newSelectedPerson)->initViewModelWithPerson(newSelectedPerson));
 	        
 	}	
-}
-`
+}`
