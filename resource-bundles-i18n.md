@@ -32,6 +32,12 @@ This bundle will be merged with the global resourceBundle (if any) so that a vie
 ## Use a specific ResourceBundle for an included FXML file.
 When using FXML it is possible to include other FXML files (via `fx:include`). You can define resourceBundle in the `fx:include` tag that will be used when the sub FXML file is loaded.
 
+Beispiel aus [Contacts-Example](https://github.com/sialcasa/mvvmFX/blob/develop/examples/contacts-example/src/main/resources/de/saxsys/mvvmfx/examples/contacts/ui/main/MainView.fxml#L10):
+
+```xml
+<fx:include source="../menu/MenuView.fxml" resources="menu"/>
+```
+
 Again the included resourceBundle will be merged with the global and per-view resourceBundle.
 
 ## Injection of ResourceBundles
