@@ -6,35 +6,42 @@ There are two types of Scopes:
 - Global scopes which are Singletons, which can be used with the `@InjectViewModel` Annotation
 - Scopes that are related to an ID
 
-###API
-####Inject
+###API - Use @Inject or the ScopeStore
+
 ```java
-public class SomeViewModel implements ViewModel {
+public class SomeViewModel1 implements ViewModel {
 
 	//Global Instance of the Scope-type will be injected 
 	//-> it doesn't matter in which ViewModel you do this -> you'll get the same instance	
 	@InjectScope
 	private TestScope scope1;
 
-        //gets a scope for this ID. If it already exists in the storage you get it,
-        @InjectScope("coolId2")
+	//gets a scope for this ID. If it already exists in the storage you get it,
+	@InjectScope("coolId2")
 	private TestScope scope2;
 
 	PersonMasterViewModel(){
-        }
+            scope1.myScopeStringProperty((b,oldValue,newValue)->System.out.println(newValue));
+            scope2.myScopeBooleanProperty((b,oldValue,newValue)->System.out.println(newValue));
+	}
 ```
-####get from ScopeStorage
+
 ```java
-public class SomeViewModel implements ViewModel {
+public class SomeViewModel2 implements ViewModel {
 	private TestScope scope1;
 	private TestScope scope2;
 
 	PersonMasterViewModel(){
                 //Global Instance of the Scope-type will returned 
 		scope1 = ScopeStorage.get(TestScope.class);
+
                 //returns the scope for this ID
-		scope2 = ScopeStorage.get(TestScope.class, "myId1");
-}
+		scope2 = ScopeStorage.get(TestScope.class, "cooldId2");
+		
+		//The property changes will cause a Syso in SomeViewModel1
+		scope1.myScopeStringProperty().set("Communicate to other ViewModels");
+		scope2.myScopeBooleanProperty().set(true); 
+	}
 ```
 
 #Examples
