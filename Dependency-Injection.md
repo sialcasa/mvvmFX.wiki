@@ -4,7 +4,7 @@ Dependency Injection is a design pattern that answers the question of how a clas
 
 You can implement this design pattern by hand but there are also many frameworks available like [CDI](http://www.cdi-spec.org/), [Guice](http://code.google.com/p/google-guice/), [EasyDI](https://github.com/lestard/EasyDI), [Spring Framework](http://projects.spring.io/spring-framework/) and [EJB](https://en.wikipedia.org/wiki/Enterprise_JavaBeans).
 
-MvvmFX supports CDI and Guice as dependency injection frameworks out of the box. Other frameworks can be plugged in into mvvmFX but it's also possible to use mvvmFX without dependency injection at all. 
+MvvmFX supports CDI and Guice as dependency injection frameworks out of the box. Other frameworks can be plugged into mvvmFX but it's also possible to use mvvmFX without dependency injection at all. 
 
 
 #### CDI/Weld Support
@@ -117,6 +117,6 @@ The reason is that internally we are doing some special checks and logic before 
 
 Even when using `@InjectViewModel` the ViewModel instance is still managed by the DI framework as we are internally taking the instance from the DI. This means that inside of the ViewModel you can inject other dependencies via `@Inject` like with any other class. 
 
-Another aspect that should be keeped in mind is lifecycle methods: When using `@InjectViewModel`, the ViewModel instance will **not** be available in a post-construct method (annotated with `@PostConstruct`). Instead you should do your initialization logic in the `initialize` method that is suggested by standard JavaFX behaviour. 
+Another aspect that should be kept in mind is lifecycle methods: When using `@InjectViewModel`, the ViewModel instance will **not** be available in a post-construct method (annotated with `@PostConstruct`). Instead you should do your initialization logic in the `initialize` method that is suggested by standard JavaFX behaviour. 
 
 
