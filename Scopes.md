@@ -1,3 +1,5 @@
+**This feature is currently beta and will be part of version 1.5.0.** 
+
 ### What are Scopes in mvvmFX?
 A Scope in mvvmFX is a data context between ViewModels. They are used to decouple dependant ViewModels from each other. 
 
