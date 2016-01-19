@@ -37,7 +37,7 @@ The `ValidationStatus` contains observable lists of `ValidationMessage`s. A `Val
 In the View we need a component that can visualize validation errors. This is the task for implementations of `ValidationVisualizer`. The View can instantiate a visualizer and use it to "connect" the `ValidationStatus` from the ViewModel with the input control in the View. This is done with the method `initVisualization` which takes the status and the `Control` as arguments (and a optional third parameter to determine if the field is mandatory or not). The visualizer will decorate the control when the status is updated. 
 
 #### ValidationVisualizerBase
-The `ValidationVisualizerBase' class implements the `ValidationVisualizer` interface and is used to simplify the implementation of custom Visualizers. It takes care for the management of the ValidationStatus (like handling listeners for the observable lists of messages in the `ValidationStatus` object). An implementor of a custom visualizer only needs to define how a single messages should be displayed and how a mandatory field should be decorated. 
+The `ValidationVisualizerBase` class implements the `ValidationVisualizer` interface and is used to simplify the implementation of custom Visualizers. It takes care for the management of the ValidationStatus (like handling listeners for the observable lists of messages in the `ValidationStatus` object). An implementor of a custom visualizer only needs to define how a single messages should be displayed and how a mandatory field should be decorated. 
 
 #### ControlsFxVisualizer
 At the moment we are providing an implementation of `ValidationVisualizer` that uses the ControlsFX library for decoration of error messages. 
