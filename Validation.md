@@ -59,7 +59,7 @@ You can provide a `Predicate<T>` and a `ValidationMessage`as parameters. The pre
 StringProperty firstname = new SimpleStringProperty();
 Validator firstnameValidator;
 ...
-Predicate<String> predicate = input -> input != null &% ! input.trim().isEmpty(); // predicate as lambda
+Predicate<String> predicate = input -> input != null && ! input.trim().isEmpty(); // predicate as lambda
 firstnameValidator = new FunctionBasedValidator<>(firstname, predicate, ValidationMessage.error("May not be empty!");
 ```
 
