@@ -16,7 +16,7 @@ The **ViewModel** contains all UI logic that is needed to define the current sta
 
 #### Model
 
-What the **Model** looks like depands on the application you are building. You can think of it as "the rest of the application". The Pattern *MVVM* doesn't specify the Model in detail. Typically the Model will contain the business logic and the data persistence of your application. The only thing that is important is that the *Model* may not be UI specific.
+What the **Model** looks like depends on the application you are building. You can think of it as "the rest of the application". The Pattern *MVVM* doesn't specify the Model in detail. Typically the Model will contain the business logic and the data persistence of your application. The only thing that is important is that the *Model* may not be UI specific.
 
 #### Relationship between Model, View and ViewModel
 
