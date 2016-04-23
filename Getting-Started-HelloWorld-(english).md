@@ -231,7 +231,7 @@ we can now connect the label with our ViewModel.
 
 To get an instance of the ViewModel in our View we need add an instance variable of the
 ViewModel type (in our case `HelloWorldViewModel`) and add the mvvmFX specific annotation
-`de.saxsys.mvvmfx.InjectViewModel`. No our framework can do the work and provide you the
+`de.saxsys.mvvmfx.InjectViewModel`. Now our framework can do the work and provide you the
 ViewModel instance you need:
 
 ```java
