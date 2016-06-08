@@ -63,8 +63,8 @@ Due to technical restrictions of javaFX's `FXMLLoader` that is internally used i
 at the moment we can't know that `SubView` is a component in same view hierarchy as `MyView`.
 Therefore a `@ScopeProvider` that is defined in the hierarchy somewhere above `MyView` isn't recognized when loading `SubView`. 
 
-To fix this you need to tell the `FluentViewLoader` in which context the view is loaded. For this purpose we have introduced the interface `de.saxsys.mvvmfx.Context` which can be injected into your View class. For the injection you have to use the annotation '@InjectContext'. 
-You can pass this context instance into the 'FluentViewLoader' with the method 'context(...)' while loading the sub view. See the following example:
+To fix this you need to tell the `FluentViewLoader` in which context the view is loaded. For this purpose we have introduced the interface `de.saxsys.mvvmfx.Context` which can be injected into your View class. For the injection you have to use the annotation `@InjectContext`. 
+You can pass this context instance into the `FluentViewLoader` with the method `context(...)` while loading the sub view. See the following example:
 
 ```java
 public class MyView implements FxmlView<MyViewModel> {
@@ -86,10 +86,13 @@ public class MyView implements FxmlView<MyViewModel> {
 
 This way the `FluentViewLoader` knows which scopes are defined and visible and injects them into the new view sub-hierarchy.
 
-TODO
-
 #### FluentViewLoader -> `provideScopes`
-TODO
+
+In some situations you want to have more power over the creation process of a scope before it is injected into ViewModels. For example you may want to prefill the scope instance with some data so that the views/viewModels can use this data as soon as they are loaded. 
+
+To do this you can provide existing Scope instances when loading a view via the `FluentViewLoader` with the method `providedScopes(Scope...scopes)`.
+
+The following example will give you a common use case for this: You have a View component constisting of other sub views whose ViewModels should share the same scope instance. The scope contains data for a specific domain object that is shown by the views. For each existing domain object you want to create a new *Tab* in a *TabPane*. TODO
 
 
 
