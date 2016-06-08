@@ -266,13 +266,39 @@ This way both `MasterViewModel` and `DetailViewModel` will get the same instance
 
 #### Notifications
 
-TODO
+The Scope provides a notification mechanism similar to the one provided by ViewModels. 
+This way you can `publish` and `subscribe` to notifications that are only visible for this scope instance. 
 
-#### Context
+```java
+public class MasterViewModel implements ViewModel {
 
-TODO
+    @InjectScope
+    private MasterDetailScope scope;
+
+    public void someAction() {
+        scope.publish("something_has_changed");
+    }
+}
+
+public class DetailViewModel implements ViewModel {
+    
+    @InjectScope
+    private MasterDetailScope scope;
+
+    public void initialize() {
+        scope.subscribe("something_has_changed", (key, payload) -> {
+            // some code
+        });
+    }
+}
+```
 
 ### Limitations and Known Issues in the current implementation
+At the moment the scopes feature is still in development. It was released as part of version 1.5.0 to be able to
+test the feature in a wide range of applications and to gather feedback from users. 
+However there are still some limitations and known issues that we try to fix in future releases.
+For this reason the API may change slightly in the future. 
 
-- Scope isolation isn't working correctly at the moment. 
-TODO
+The biggest issue at the moment is to restrict the visibility of Scopes for different branches in the FXML hierarchy due to limited extensibility of JavaFX's `FXMLLoader`. 
+At the moment we can't garantee that a Scope is only visible underneth a `@ScopeProvider`. Instead it is possible that another ViewModel that isn't a child of the ScopeProvider injects the Scope instance. In the future we are planning to restrict such misusage and provide descriptive error messages. 
+A detailed description of the problem can be found in the [issue tracker](https://github.com/sialcasa/mvvmFX/issues/383#issuecomment-219702140).
