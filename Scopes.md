@@ -7,8 +7,45 @@ Scopes are classes that implement the marker interface 'de.saxsys.mvvmfx.Scope'.
 Different parts of the application can use *different* instances of the *same* Scope type. An example for this is a component that can be reused in many places of the application. The component itself may be composed of multiple sub-components that share the same Scope instance. This scope instance has to be separated from the scope instance that is used by the component and it's subcomponents in another place of the application. 
 
 
+### Details
 
-###Example usage in a Master-Detail view
+#### 'Scope'
+The 'de.saxsys.mvvmfx.Scope' interface is a marker interface that is implemented by actual scope classes. Besides this it provides a notification mechanism similar to that from [[ViewModels|NotificationCenter#use-the-notification-mechanism-to-notify-the-view-from-a-viewmodel]]. The notification mechanism is described below in more detail.
+
+
+#### '@InjectScope' 
+
+The 'de.saxsys.mvvmfx.InjectScope' annotation is used to get an instance of a scope at runtime. It can only be used inside of ViewModels. 
+
+#### ScopeProvider
+At runtime it is possible that multiple instances of the same scope type are existing in different places of the application. These scope instances have to be independend from each other. To make this possible scope instances are not global singletons by default. Instead you as a developer have to define where a scope is visible and available.
+This is done by defining "scope providers". There are 3 possible ways of defining scope providers at the moment:
+
+##### '@ScopeProvider' annotation
+The 'de.saxsys.mvvmfx.ScopeProvider' annotation can be put on a ViewModel class. As an annotation argument a list of actual Scope types have to be provided.
+
+```java
+@ScopeProvider(scopes= {MyScope1.class, MyScope2.class})
+public class MyParentViewModel implements ViewModel {
+    @InjectScope
+    private MyScope1 scope1;
+... 
+}
+```
+
+All ViewModels that are below this ViewModel in the view hierarchy and the ViewModel itself will be able to inject instances of the scope types that are declared in the annotation.
+
+Scope providers can be "overwritten": If somewhere in below in the view hierarchy another ViewModel exists with the '@ScopeProvider' annotation that declares an already declared Scope type, then starting from this point all ViewModels below will get a new instance of the scope. 
+
+#### FluentViewLoader -> 'provideScopes'
+
+#### Context
+
+
+
+
+### Examples
+#### Master-Detail view
 
 We want to create a master-detail component. In the 'MasterView' there may be a ListView that shows many elements and the user can select a specific element. The 'DetailView' then updates itself and shows details of the selected element. To do this we first create a scope class that contains the information that has to be shared between both components, in our example the id of the selected element.
 
@@ -86,3 +123,6 @@ public class ParentViewModel implements ViewModel {
 Both 'MasterView'/'MasterViewModel' and 'DetailView'/'DetailViewModel' are children of 'ParentView'/'ParentViewModel'. We declare 'ParentViewModel' as a *ScopeProvider* of 'MasterDetailScope'.
 This way both 'MasterViewModel' and 'DetailViewModel' will get the same instance of 'MasterDetailScope' injected so they can both act on the same data while not having any dependency to each other. If in the future another component is added that needs informations of the 'MasterDetailScope' it can be done without having to change any code in either 'MasterViewModel' or 'DetailViewModel'. 
 
+#### Notifications
+
+#### Context
