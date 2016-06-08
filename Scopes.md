@@ -9,11 +9,11 @@ Different parts of the application can use *different* instances of the *same* S
 
 ### Details
 
-#### `Scope`
+#### Scope
 The `de.saxsys.mvvmfx.Scope` interface is a marker interface that is implemented by actual scope classes. Besides this it provides a notification mechanism similar to that from [[ViewModels|NotificationCenter#use-the-notification-mechanism-to-notify-the-view-from-a-viewmodel]]. The notification mechanism is described below in more detail.
 
 
-#### `@InjectScope` 
+#### @InjectScope
 
 The `de.saxsys.mvvmfx.InjectScope` annotation is used to get an instance of a scope at runtime. It can only be used inside of ViewModels. 
 
@@ -21,7 +21,7 @@ The `de.saxsys.mvvmfx.InjectScope` annotation is used to get an instance of a sc
 At runtime it is possible that multiple instances of the same scope type are existing in different places of the application. These scope instances have to be independend from each other. To make this possible scope instances are not global singletons by default. Instead you as a developer have to define where a scope is visible and available.
 This is done by defining "scope providers". There are 3 possible ways of defining scope providers at the moment:
 
-##### `@ScopeProvider` annotation
+##### @ScopeProvider annotation
 The `de.saxsys.mvvmfx.ScopeProvider` annotation can be put on a ViewModel class. As an annotation argument a list of actual Scope types have to be provided.
 
 ```java
@@ -37,11 +37,58 @@ All ViewModels that are below this ViewModel in the view hierarchy and the ViewM
 
 Scope providers can be "overwritten": If somewhere in below in the view hierarchy another ViewModel exists with the `@ScopeProvider` annotation that declares an already declared Scope type, then starting from this point all ViewModels below will get a new instance of the scope. 
 
-#### FluentViewLoader -> `provideScopes`
+
+
+#### Context 
+
+As described above the visibility of a scope depends on the view hierarchy. The view hierarchy is defined by the way the FXML files are composed via `<fx:include ...>` tag. A problem appears when a part of the UI isn't composed via `fx:include` tag but instead is loaded with the `FluentViewLoader` and put into the scenegraph via code. See the following example:
+
+```java
+public class MyView implements FxmlView<MyViewModel> {
+    @FXML
+    private HBox content;
+
+    public void someMethod() {
+        Parent subRoot = FluentViewLoader.fxmlView(SubView.class)
+            .load()
+            .getView();
+        content.getChildren().add(subRoot);
+    }
+}
+```
+
+From a technical perspective the loading process of `MyView` (and it's parent components) is completely independ from
+the loading process of `SubView` even through they are put together in the same SceneGraph. 
+Due to technical restrictions of javaFX's `FXMLLoader` that is internally used in the `FluentViewLoader`, 
+at the moment we can't know that `SubView` is a component in same view hierarchy as `MyView`.
+Therefore a `@ScopeProvider` that is defined in the hierarchy somewhere above `MyView` isn't recognized when loading `SubView`. 
+
+To fix this you need to tell the `FluentViewLoader` in which context the view is loaded. For this purpose we have introduced the interface `de.saxsys.mvvmfx.Context` which can be injected into your View class. For the injection you have to use the annotation '@InjectContext'. 
+You can pass this context instance into the 'FluentViewLoader' with the method 'context(...)' while loading the sub view. See the following example:
+
+```java
+public class MyView implements FxmlView<MyViewModel> {
+    @FXML
+    private HBox content;
+
+    @InjectContext
+    private Context context;
+
+    public void someMethod() {
+        Parent subRoot = FluentViewLoader.fxmlView(SubView.class)
+            .context(context)  // new Code
+            .load()
+            .getView();
+        content.getChildren().add(subRoot);
+    }
+}
+```
+
+This way the `FluentViewLoader` knows which scopes are defined and visible and injects them into the new view sub-hierarchy.
 
 TODO
 
-#### Context
+#### FluentViewLoader -> `provideScopes`
 TODO
 
 
