@@ -92,9 +92,98 @@ In some situations you want to have more power over the creation process of a sc
 
 To do this you can provide existing Scope instances when loading a view via the `FluentViewLoader` with the method `providedScopes(Scope...scopes)`.
 
-The following example will give you a common use case for this: You have a View component constisting of other sub views whose ViewModels should share the same scope instance. The scope contains data for a specific domain object that is shown by the views. For each existing domain object you want to create a new *Tab* in a *TabPane*. TODO
+A common use case for this is when a View component should be used as element in a javaFX `ListView` or `TabPane`. In such cases each View component could use a scope instance that defines the data that is shown by the List element or Tab. The following example shows the usage in a TabPane:
 
+```java
+public class TabScope implements Scope {
+    private StringProperty content = new SimpleStringProperty();
+    public StringProperty contentProperty() {
+        return content;
+    }
+}
 
+public class ParentView implements FxmlView<ParentViewModel> {
+    @FXML
+    private TabPane tabPane;
+    @FXML
+    private TextField newTabContent;
+    @InjectViewModel
+    private ParentViewModel viewModel;
+
+    public void openNewTab() {
+        TabScope scope = new TabScope();   // create new Scope instance
+        scope.contentProperty().setValue(newTabContent.getText());  // prefill with a value
+ 
+        Parent tabView = FluentViewLoader.fxmlView(TabView.class)
+            .providedScopes(scope)  // pass the existing scope instance
+            .load()
+            .getView();
+        tabPane.getTabs().add(new Tab("TabTitle", tabView);
+    }
+}
+```
+
+Each time a new tab is created we also create an instance of our Scope type and initialize it with a value. 
+After that the existing scope is passed to the `FluentViewLoader` with the `providedScopes` method. 
+This way the scope can be injected in the `TabViewViewModel` that is loading together with the `TabView` class.
+At runtime for every tab there exists an instance of the `TabScope` that is only available for ViewModels inside of this tab.
+
+The method `providedScopes` of the `FluentViewLoader` is overloaded. There is one version of the method that takes a var-arg array of `Scope` instances. The other version of the method takes a `List<Scope>` scopes list.
+
+The way of creating scopes like shown above is possible but not very clean. Actually the Views shouldn't even know about any scopes. The creating and prefilling of Scopes should instead be done in the ViewModel. On the other hand the loading of new Views may not be done in the ViewModel but instead only in the View. To separate these tasks one could use the following pattern:
+
+In the ViewModel has a `Consumer<List<Scope>>` that can be set from the view. This is a function that takes a list of Scopes as argument when called. The creating of the Scope is done in a method in the ViewModel. 
+After that the consumer is called with the created Scope as argument (wrapped in a List). 
+
+```java
+public class ParentViewmodel implements ViewModel {
+    private Consumer<List<Scope>> newTabAction;
+    private StringProperty input = new SimpleStringProperty();
+
+    public void setNewTabActio(Consumer<List<Scope>> newTabAction) { ... }
+    public StringProperty inputProperty() {...}
+
+    // This method is called when a new tab should be opened.
+    public void addTab() {
+        TabScope tabScope = new TabScope();
+        tabScope.contentProperty.set(input.getValue());
+
+        newTabAction.accept(Collections.singletonList(tabScope);
+    }   
+}
+```
+
+In the View we define the consumer as lambda. We take the list of scopes and pass them to the ViewLoader. 
+This way the View only knows that there *may* be *some* scopes that are used to load the Tab but it has no clue about
+which actual types of scopes. If we need to add another Scope type in the future we can only need to update the ViewModel but don't need to touch the View. 
+
+Also notice that we now doesn't take the content value directly from the TextField but instead bind it's value to the ViewModel. This way the View doesn't know which data is put into the new scope. 
+
+```java
+public class ParentView implements FxmlView<ParentViewModel> {
+    @FXML
+    private TabPane tabPane;
+    @FXML
+    private TextField newTabContent;
+    @InjectViewModel
+    private ParentViewModel viewModel;
+
+    public void openNewTab() {
+        // bind UI controls to the ViewModel like it's typical for MVVM
+        newTabContent.textProperty().bindBidirectional(viewModel.inputProperty());
+        
+        viewModel.setNewTabAction(scopes -> {
+            Parent tabView = FluentViewLoader.fxmlView(TabView.class)
+                .providedScopes(scopes)  // pass the existing scopes
+                .load()
+                .getView();
+            tabPane.getTabs().add(new Tab("TabTitle", tabView);
+        });       
+    }
+}
+```
+
+You can also see this example in the [source code](../tree/develop/mvvmfx/src/test/java/de/saxsys/mvvmfx/scopes/example6).
 
 ### Examples
 #### Master-Detail view
