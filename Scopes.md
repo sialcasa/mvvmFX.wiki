@@ -8,7 +8,9 @@ Different parts of the application can use *different* instances of the *same* S
 
 
 
-###API - Use @Inject or the ScopeStore
+###Example usage in a Master-Detail view
+
+We want to create a master-detail component. In the 'MasterView' there may be a ListView that shows many elements and the user can select a specific element. The 'DetailView' then updates itself and shows details of the selected element. To do this we first create a scope class that contains the information that has to be shared between both components, in our example the id of the selected element.
 
 ```java
 public class MasterDetailScope implements Scope {
@@ -20,6 +22,9 @@ public class MasterDetailScope implements Scope {
 }
 ```
 
+In the 'MasterViewModel' we will have an observable list of all available elements that can be visualized by the 'MasterView' in form of a javaFX ListView or some other component. Additionally our 'MasterViewModel' needs to provide a Property for the selected element so that the View can change the selection based on the user interaction.
+In this example we create a wrapper method for the property of the scope. **Do not pass the Scope instance itself to the View. Views shouldn't know about such implementation details**.
+
 ```java
 public class MasterViewModel implements ViewModel {
 
@@ -28,71 +33,56 @@ public class MasterViewModel implements ViewModel {
 
     private ObservableList<String> allElementIds = ...
 
-    public void initialize (){
-        scope1.myScopeStringProperty().addListener(b,oldValue,newValue)->System.out.println(newValue));
-        scope2.myScopeBooleanProperty().addListener(b,oldValue,newValue)->System.out.println(newValue));
+    // bind to the selected item in the ListView
+    public StringProperty selectedElementIdProperty() {
+        return scope.selectedElementIdProperty();
     }
 
-    pub
-}
-```
-
-```java
-public class SomeViewModel2 implements ViewModel {
-    private TestScope scope1;
-    private TestScope scope2;
-
-    SomeViewModel2 (){
-        //Global Instance of the Scope-type will returned 
-        scope1 = ScopeStorage.get(TestScope.class);
-
-        //returns the scope for this ID
-        scope2 = ScopeStorage.get(TestScope.class, "cooldId2");
-		
-        //The property changes will cause a Syso in SomeViewModel1
-        scope1.myScopeStringProperty().set("Communicate to other ViewModels");
-        scope2.myScopeBooleanProperty().set(true); 
+    // may be bound to a ListView in the view component
+    public ObservableList<String> allElementIds() {
+        return allElementIds;
     }
 }
 ```
 
-#Examples
-
-A good example are Master/Detail Views where you have ViewModels for Master and Detail. In this case you have to transport the information of the current selection from the Master-ViewModel to the Detail-ViewModel. 
+In the 'DetailViewModel' we listen for changed of the selected id and load new data when the user changes the selection so that the 'DetailView' can show the new informations.
 
 ```java
-public class PersonMasterDetailScope implements Scope {
-
-    public ObjectProperty<Person> displayedPerson = new SimpleObjectProperty<>();
-    //Some logic which sets the displayed person - for example when the user chooses an element in the master list
+public class DetailViewModel implements ViewModel {
+    @InjectScope
+    private MasterDetailScope scope;
+    
+    public void initialize() {
+        scope.selectedElementIdProperty().addListener((obs, oldV,newV) -> {
+            // load data for the selected id
+        }
+    }
     ...
 }
-```    
+```
 
+To define where the scope is available we have to define a **ScopeProvider**. This is done by using the annotation 'de.saxsys.mvvmfx.ScopeProvider' on a ViewModel class. After that the Scope is available in this ViewModel and all ViewModels that are below the ViewModel in the hierarchy. By defining a new ScopeProvider in another part of the application you can separate the Scope visibility for different parts of the application.
+
+
+**ParentView.fxml
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+...
+<HBox fx:controller="ParentView">
+    <children>
+        <fx:include source="MasterView.fxml" />
+        <fx:include source="DetailView.fxml" />
+    </children>
+</HBox>
+```
+
+**ParentViewModel.java**
 ```java
-public class PersonMasterViewModel implements ViewModel {
-	
-    @InjectScope
-    private TestScope scope;
-
-    ObjectProperty<Person> selectedPerson = new SimpleObjectProperty<>();
-
-    public PersonMasterViewModel () {
-        ...
-        scope.displayedPerson.bind(selectedPerson);
-        ...
-    }	
+@ScopeProvider(scopes = {MasterDetailScope.class})
+public class ParentViewModel implements ViewModel {
 }
 ```
 
-```java
-public class PersonDetailViewModel implements ViewModel {
-	
-    @InjectScope
-    private TestScope scope;
+Both 'MasterView'/'MasterViewModel' and 'DetailView'/'DetailViewModel' are children of 'ParentView'/'ParentViewModel'. We declare 'ParentViewModel' as a *ScopeProvider* of 'MasterDetailScope'.
+This way both 'MasterViewModel' and 'DetailViewModel' will get the same instance of 'MasterDetailScope' injected so they can both act on the same data while not having any dependency to each other. If in the future another component is added that needs informations of the 'MasterDetailScope' it can be done without having to change any code in either 'MasterViewModel' or 'DetailViewModel'. 
 
-    public PersonDetailViewModel () {      
-        scope.displayedPerson.addListener((b,o,newSelectedPerson)->initViewModelWithPerson(newSelectedPerson));
-    }	
-}
-```
