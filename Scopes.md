@@ -1,46 +1,39 @@
-**This feature is currently beta and will be part of version 1.5.0.** 
+**This feature is currently in beta state. It was released as part of version 1.5.0 so that interested users can test the feature and provide feedback. Keep in mind that maybe some parts of the API may change in the future.**
 
 ### What are Scopes in mvvmFX?
 A Scope in mvvmFX is a data context between ViewModels. They are used to decouple dependant ViewModels from each other. 
 
-### Types of Scopes
-There are two types of Scopes: 
-- Global scopes which are Singletons, which can be used with the `@InjectViewModel` Annotation
-- Scopes that are related to an ID
+Scopes are classes that implement the marker interface 'de.saxsys.mvvmfx.Scope'. At runtime an instance of a scope can be injected into interested ViewModels so that they can work on the same data while not being dependent on each other.
+Different parts of the application can use *different* instances of the *same* Scope type. An example for this is a component that can be reused in many places of the application. The component itself may be composed of multiple sub-components that share the same Scope instance. This scope instance has to be separated from the scope instance that is used by the component and it's subcomponents in another place of the application. 
+
+
 
 ###API - Use @Inject or the ScopeStore
 
 ```java
-public class TestScope implements Scope {
-    private StringProperty myScopeString = new SimpleStringProperty();
-    private BooleanProperty myScopeBoolean = new SimpleBooleanProperty();
+public class MasterDetailScope implements Scope {
+    private StringProperty selectedElementId = new SimpleStringProperty();
 
-    public StringProperty myScopeStringProperty() {
-        return myScopeString;
-    }
-
-    public BooleanProperty myScopeBooleanProperty() {
-        return myScopeBoolean;
+    public StringProperty selectedElementIdProperty() {
+        return selectedElementId;
     }
 }
 ```
 
 ```java
-public class SomeViewModel1 implements ViewModel {
+public class MasterViewModel implements ViewModel {
 
-    //Global Instance of the Scope-type will be injected 
-    //-> it doesn't matter in which ViewModel you do this -> you'll get the same instance	
     @InjectScope
-    private TestScope scope1;
+    private MasterDetailScope scope;
 
-    //gets a scope for this ID. If it already exists in the storage you get it,
-    @InjectScope("coolId2")
-    private TestScope scope2;
+    private ObservableList<String> allElementIds = ...
 
-    SomeViewModel1 (){
+    public void initialize (){
         scope1.myScopeStringProperty().addListener(b,oldValue,newValue)->System.out.println(newValue));
         scope2.myScopeBooleanProperty().addListener(b,oldValue,newValue)->System.out.println(newValue));
     }
+
+    pub
 }
 ```
 
