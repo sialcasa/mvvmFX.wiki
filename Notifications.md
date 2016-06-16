@@ -67,6 +67,7 @@ private NotificationCenter notificationCenter;
 notificationCenter.subscribe("someNotification", (key, payload) -> {
     // trigger some actions
 };
+```
 
 
 ### Notifications via Scopes
