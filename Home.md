@@ -21,7 +21,7 @@
 * [[Naming-Conventions]]
 
 #### mvvmFX advanced
-* [[NotificationCenter|NotificationCenter]]
+* [[Notifications|Notifications]]
 * [[Testing with TestFX]]
 * [[Mapping between Model and ViewModel|ModelWrapper]]
 * [[Using mvvmFX views in ListView|ListView-containing-mvvmFX-views]]
