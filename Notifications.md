@@ -1,27 +1,33 @@
-### Notifications ###
-__de.saxsys.mvvmfx.utils.notifications__
+To communicate between components mvvmFX has a notification mechanism. This allows sending messages between components without them needing static dependencies (a.k.a. `import`s) between each other. 
 
-This package provides an observer mechanism that you can use to send notifications which are identified by a string throught all of the application. You can pass objects with an notification.
+The notifications system uses a String key to define the topic. A subscribe can add an *observer* for a specific topic. When a *publisher* sends a notification for this topic, the observer of the subscriber will be invoked.
 
-#####Use the notification mechanism to notify the **View** from a **ViewModel**####
+There are 3 variants of notifications available for different use cases. 
 
-Sometimes you want to trigger something in the View from the ViewModel. For this reason the ViewModel Interface offers two Default Methods, which can be used to communicate from the ViewModel to the View using internally the NotificationCenter.
+### Notifications from ViewModel to View
 
-`ViewModel#publish` and `ViewModel#subscribe`
+While the ViewModel in MVVM should contains all presentation logic there are parts of logic that have to remain in the View. This is true for all code that is tightly coupled to UI specific components like the definition of animations or the loading of new Views. Such code can't be placed in the ViewModel because the most important rule of MVVM is to not have UI dependencies in the ViewModel. 
 
+However it is the task of the ViewModel to define *when* and under *which conditions* an animation should be started or a new view should be loaded. For this purpose the ViewModel needs a way of communicating with the View without violating the visibility constraints of MVVM (no visibility from ViewModel to View). For this mvvmFX has a notification mechanism to send messages from the ViewModel to the View. 
+
+The `ViewModel` class contains two *default methods*: `viewModel.publish(String messageKey, Object...payload)` 
+and `viewModel.subscribe(String messageKey, NotificationObserver observer)`
 
 ```java
 public class MyViewModel implements ViewModel {
+    public final static String OPEN_ALERT = "OPEN_ALERT";
+
     public void someAction() {
-	publish(PersonLoginViewModelNotifications.OK.getId(), PersonLoginViewModelNotifications.OK.getMessage());
+	publish(OPEN_ALERT, "Some Error has happend");
     }
 }
 
-public class MyView implements FxmlView<ViewModel> {
+public class MyView implements FxmlView<MyViewModel> {
 
-    @InjectViewModel viewModel;
+    @InjectViewModel 
+    MyViewModel viewModel;
     
-    viewModel.subscribe(PersonLoginViewModelNotifications.OK.getId(), (key, payload) -> {
+    viewModel.subscribe(MyViewModel.OPEN_ALERT, (key, payload) -> {
 			String message = (String) payload[0];
 			Alert alert = new Alert(AlertType.INFORMATION);
 			alert.setTitle(message);
@@ -31,24 +37,15 @@ public class MyView implements FxmlView<ViewModel> {
 }
 ```
 
-#####Listen globally for a notification####
-```java
-@Inject
-private NotificationCenter notificationCenter;
 
-[...]
+### Global Notifications
 
-notificationCenter.subscribe("someNotification",
-			new NotificationObserver() {
-			
-			@Override
-			public void receivedNotification(String key, Object... objects) {
-				System.out.println("Received Notification: "+ key + "With object count:" +objects.length);
-			}
-		}
-	);
-```
-##### Send a notification #####
+__de.saxsys.mvvmfx.utils.notifications__
+
+For some usecases you need to send global notifications that other components can react to. For this purpose
+mvvmFX provides the `NotificationCenter` that can be obtained by using the factory method `MvvmFX.getNotificationCenter()` in by injecting it when the CDI or Guice module is used as Dependency Injection container.
+
+##### Send a notification
 ```java
 @Inject
 private NotificationCenter notificationCenter;
@@ -59,6 +56,110 @@ notificationCenter.publish("someNotification");
 
 notificationCenter.publish("someNotification","arg1",new CustomArgTwo());
 ```
+
+##### Receive a notification
+
+```java
+@Inject
+private NotificationCenter notificationCenter;
+
+[...]
+notificationCenter.subscribe("someNotification", (key, payload) -> {
+    // trigger some actions
+};
+
+
+### Notifications via Scopes
+
+MvvmFX version 1.5.0 introduces a mechanism called "Scopes" (see [[Scopes|Scopes]] for more details)
+to loosly group together different components that are using the same data. 
+A scope instance provides a notification mechanism similar to that provided by ViewModels like described above. 
+A message send to the scope will only be available for components that are using the same scope instance. 
+
+```java
+public class MyScope implements Scope {
+...
+}
+
+public class MyViewModel implements ViewModel {
+    @InjectScope
+    private MyScope scope;
+
+    public void initialize() {
+        scope.subscribe("TEST", (key, payload) -> { 
+            // some action
+        }
+    }
+}
+
+
+public class OtherViewModel implements ViewModel {
+    @InjectScope
+    private MyScope scope;
+
+    public void action() {
+        scope.publish("TEST");
+    }
+}
+```
+
+Keep in mind that at the moment the Scopes feature is BETA. 
+
+
+### Notice on Memory leaks
+
+Using observers within Java allways adds the possibility of introducing memory leaks. 
+This is the reason why JavaFX provides the [WeakChangeListener](https://docs.oracle.com/javase/8/javafx/api/javafx/beans/value/WeakChangeListener.html) class for listeners on JavaFX Properties. 
+MvvmFX provides a similar class to prevent memory leaks when using our notification mechanism.
+
+See the following example for a memory leak:
+
+```java
+public class MyViewModel implements ViewModel {
+    @Inject
+    NotificationCenter notificationCenter;
+    
+    private IntegerProperty counter = new SimpleIntegerProperty();
+
+    public void initialize() {
+        notificationCenter.subscribe("test", (key, payload) -> {
+            counter.set(counter.get() + 1);
+        }
+    }
+}
+```
+
+The observer is written as lambda expression. Under some conditions Java 8 will compile lambda expressions to static method calls which isn't introducing memory leaks. However in this example the lambda will instead be compiled to an anonymous inner class because inside of the lambda we are accessing a field of the containing class. 
+An anonymous inner class will always keep a reference to it's parent (in our case the `MyViewModel` instance). 
+As the notificationCenter will keep a reference to the observer and the observer keeps a reference to the ViewModel,
+the ViewModel instance will never be available for garbage collection even if the View isn't visible anymore.
+
+To fix this we can use the class `de.saxsys.mvvmfx.notifications.WeakNotificationObserver` like this:
+
+```java
+    @Inject
+    NotificationCenter notificationCenter;
+    
+    private IntegerProperty counter = new SimpleIntegerProperty();
+    private NotificationObserver observer; // 1
+
+    public void initialize() {
+        // 2
+        observer = (key, payload) -> {
+            counter.set(counter.get() + 1);
+        };
+
+        notificationCenter.subscribe("test", new WeakNotificationObserver(observer)); // 3
+    }
+```
+
+1. Create a field for the `NotificationObserver` in your class
+2. Initialize the field with a lambda
+3. Subscribe by wrapping the observer in a new instance of `WeakNotificationObserver`
+
+As the name suggests the `WeakNotificationObserver` only keeps a weak reference to the wrapped observer. 
+Therefore creating a field in the class for the actual observer is crucial. Otherwise the actual observer would be 
+collected by the garbage collector to early.  
 
 
 ### Testing Notifications
