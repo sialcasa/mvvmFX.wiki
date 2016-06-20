@@ -78,6 +78,75 @@ public class Starter extends MvvmfxGuiceApplication {
     
 Another example can be seen at [welcome-example](https://github.com/sialcasa/mvvmFX/tree/develop/examples/mini-examples/welcome-example).
 
+
+### Livecycle (`@PostConstruct`)
+
+Both CDI and Guice are supporting **field injection** which means that dependencies are directly injected into fields of the class. 
+In the following example the annotation `@Inject` is placed above a field of the class. A DI container that supports field injection will inject the instance of `MyService` directly into this field even though it is marked as `private`. One thing to keep in mind when using field injection is that you can't use the constructor for initialization logic because at the point in time when the constructor is invoked the field will not be injected yet:
+
+
+```java
+public void MyViewModel implements ViewModel {
+    @Inject
+    private MyService service;
+    ...
+
+    public MyViewModel() {
+        service.someMethod();  // throws NullPointerException
+    }
+}
+```
+
+For this reason most DI frameworks provides some sort of live cylce methods that can be used for initialization logic. Both Guice and CDI support the annotation `@PostConstruct` like this:
+
+```java
+public void MyViewModel implements ViewModel {
+    @Inject
+    private MyService service;
+    ...
+    @PostConstruct
+    public void postconstruct() {
+        service.someMethod();  // OK
+    }
+}
+```
+
+The DI container will invoke the method that is annotated with `@PostConstruct` after all dependencies that are managed by the DI container are injected.
+
+However, this **will not work for dependencies that are managed by mvvmFX** framework, like `@InjectScope` and `@InjectRessourceBundle`. For the technical reasons behind this see [issue #403](https://github.com/sialcasa/mvvmFX/issues/403). 
+
+**To initialize dependencies from mvvmFX you should create a method with the signature `public void initialize()`**. This is a naming convention that already exists for JavaFX controllers. 
+
+See this example:
+
+```java
+public void MyViewModel implements ViewModel {
+    @Inject
+    private MyService service;
+
+    @InjectScope
+    private MyScope scope;
+    ...
+    @PostConstruct
+    public void postconstruct() {
+        service.someMethod();  // OK
+        scope.someMethod(); // throws NullPointerException
+    }
+
+    public void initialize() {
+        service.someMethod(); // OK
+        scope.someMethod(); // OK
+    }
+}
+```
+
+Normally it's not needed to use `@PostConstruct` anymore in ViewModels because you can do initialization in the `initialize` method instead. While it's still possible to use `@PostConstruct` you can't access dependencies that are injected by mvvmFX in this method.
+
+**Please note: You should not use the `@PostConstruct` annotation on the `public void initialize()` method. In this case the method would be called twice. If you use `@PostConstruct`, don't name the method `initialize()`.**
+
+
+
+
 #### Other Dependency Injection Frameworks
 
 To plug in other dependency injection frameworks you have to use the [`MvvmFX.setCustomDependencyInjector`](https://sialcasa.github.io/mvvmFX/javadoc/1.3.0/mvvmfx/de/saxsys/mvvmfx/MvvmFX.html#setCustomDependencyInjector-javafx.util.Callback-) method to set a callback of type `javafx.util.Callback<Class<?>,Object>`. 
