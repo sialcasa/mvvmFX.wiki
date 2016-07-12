@@ -109,7 +109,7 @@ public class HelloWorldViewModel implements ViewModel {
 #### View
 
 Now we create our view class `HelloWorldView`. This class implements the interface
-'de.saxsys.mvvmfx.FxmlView'. Additionally we need to provide the type of our
+`de.saxsys.mvvmfx.FxmlView`. Additionally we need to provide the type of our
 ViewModel class as generic type. This way the logical connection between the View
 and ViewModel is established. In this example we implement the interface `Initializeable` too.
 This interface is part of JavaFX and requires you to implement a method `initialize`
@@ -130,7 +130,7 @@ and name the file `HelloWorldView.fxml` and put it into the same directory like
 the View class.
 
 > **Note for Maven:** Maven has different directories for Java classes
-('src/main/java') and other resources ('src/main/resources').
+(`src/main/java`) and other resources (`src/main/resources`).
 FXML files need to be placed inside this `src/main/resources` directory to be handled correctly.
 But it's still important to satisfy the conventions by putting the file into the
 same package as the View class.
