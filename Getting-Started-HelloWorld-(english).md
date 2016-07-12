@@ -218,7 +218,7 @@ public class HelloWorldViewModel implements ViewModel {
 
     private StringProperty helloMessage = new SimpleStringProperty("Hello World");
 
-    public StringProperty helloMessage(){
+    public StringProperty helloMessageProperty(){
         return helloMessage;
     }
 
@@ -271,13 +271,13 @@ public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializa
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        helloLabel.textProperty().bind(viewModel.helloMessage());
+        helloLabel.textProperty().bind(viewModel.helloMessageProperty());
     }
 }
 ```
 
 In the initialize method we use **Data-Binding** to connect the label and the ViewModel:
-The line `helloLabel.textProperty().bind(viewModel.helloMessage());` means that
+The line `helloLabel.textProperty().bind(viewModel.helloMessageProperty());` means that
 we take the text property of the label and bind it's value to the "helloMessage" StringProperty
 of the ViewModel. This way the label will always show the exact value of this
 property in the ViewModel. Would we change the value in the ViewModel it would be
