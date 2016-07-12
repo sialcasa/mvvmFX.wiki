@@ -140,7 +140,7 @@ This means that you have to create the same package/directory structure under
 
 > Alternatively, we can add the following configuration to our POM.xml file. This way we can put our FXML files in the same folder as our java code:
 
-```xml
+> ```xml
 <project ...>
 ...
 <build>
