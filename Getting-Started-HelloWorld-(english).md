@@ -3,7 +3,7 @@ This tutorial shows how to implement a simple helloWorld application with mvvmFX
 
 ### Prerequisites
 - Maven
-- Oracle JDK version 8 (OpenJDK won't work at the moment because there is no JavaFX included)
+- Oracle JDK version 8 or higher (OpenJDK won't work at the moment because there is no JavaFX included)
 - a Java IDE of your choice
 - (optional) JavaFX SceneBuilder
 
