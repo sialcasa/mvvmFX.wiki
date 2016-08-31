@@ -34,6 +34,7 @@ If you've created an application with mvvmFX or know an application that is usin
 * [[Resourcebundles, I18N|resource-bundles-i18n]]
 * [[Dialogs with MVVM]]
 * [[IDE integration]]
+* [[Verify Architecture Rules with AOP|AOP_verification]]
 
 #### Other utilities
 * [[JfxRunner - JUnit tests with JavaFX application thread|JfxRunner]]
