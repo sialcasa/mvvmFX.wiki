@@ -35,6 +35,7 @@ If you've created an application with mvvmFX or know an application that is usin
 * [[Dialogs with MVVM]]
 * [[IDE integration]]
 * [[Verify Architecture Rules with AOP|AOP_verification]]
+* [[Asynchronous Operations]]
 
 #### Other utilities
 * [[JfxRunner - JUnit tests with JavaFX application thread|JfxRunner]]
