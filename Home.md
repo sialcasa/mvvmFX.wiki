@@ -36,6 +36,7 @@ If you've created an application with mvvmFX or know an application that is usin
 * [[IDE integration]]
 * [[Verify Architecture Rules with AOP|AOP_verification]]
 * [[Asynchronous Operations]]
+* [[Lifecycle handling]]
 
 #### Other utilities
 * [[JfxRunner - JUnit tests with JavaFX application thread|JfxRunner]]
