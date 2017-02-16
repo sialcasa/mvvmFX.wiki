@@ -106,6 +106,28 @@ passwordValidator.addRule(rule2, ValidationMessage.error("Please enter the passw
 passwordValidator.addRule(rule3, ValidationMessage.error("Both passwords need to be the same"));
 ```
 
+Starting with version 1.6.0 you can also add more complex rules to the `ObservableRuleBasedValidator`. 
+Instead of defining an `Observable<Boolean>` and a fixed message you can add a `Observable<ValidationMessage>` as rule. If this observable has a value of `null` it is considered to be valid. If this observable contains an actual validation message then it is considered to be invalid and the message is used for the validator. This way you can dynamically use different validation messages based on the actual error.
+
+```java
+StringProperty password = new SimpleStringProperty();
+ObservableValue<ValidationMessage> rule = Bindings.createObjectBinding(() -> {
+    if(password.get() == null) {
+        return ValidationMessage.error("Please enter a password");
+    } else if(password.get().length() < 6) {
+        return ValidationMessage.warning("Your password is really short");
+    } else {
+        return null;
+    }
+}, password);
+
+ObservableRuleBasedValidator passwordValidator = new ObservableRuleBasedValidator();
+passwordValidator.addRule(rule);
+```
+
+You can combine both types of rules in a single validator.
+
+
 #### CompositeValidator
 The `CompositeValidator` is used to compose other validators. The `ValidationStatus` of this validator will
 contain all messages from all sub-validators. It will be only *valid* when all sub-validators are *valid*.
