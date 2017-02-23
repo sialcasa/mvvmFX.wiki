@@ -83,7 +83,7 @@ Bei FXML-Basierten Ansichten besteht die konzeptionelle "View" aus 2 Dateien:
 1. Die FXML-Datei ansich enthält die Struktur und das Layout der Oberfläche. Sie definiert, welche UI-Elemente verwendet werden. 
 2. Eine so genannte "CodeBehind" Klasse oder "View Klasse". Dabei handelt es sich um eine Java classe, die Referenzen auf die UI-Controls der FXML-Datei enthält. Sie stellt also die Verbindung von der FXML-Datei zum Java-Code dar.
 
-Beide Dateien zusammen bilden "die View". MvvmFX benutzt einen **Convention-Over-Configuration**-Ansatz mit einigen [[Namenskonventionen|Naming-Conventions]]. Diese besagen, dass sowohl die FXML-Datei und die CodeBehind-Klasse den gleichen Namen (ohne Dateiändung) besitzen sollen und sich im gleichen Verzeichnis/Package befinden müssen. 
+Beide Dateien zusammen bilden "die View". MvvmFX benutzt einen **Convention-Over-Configuration**-Ansatz mit einigen [[Namenskonventionen|Naming-Conventions]]. Diese besagen, dass sowohl die FXML-Datei und die CodeBehind-Klasse den gleichen Namen (ohne Dateiendung) besitzen sollen und sich im gleichen Verzeichnis/Package befinden müssen. 
 
 
 #### ViewModel
