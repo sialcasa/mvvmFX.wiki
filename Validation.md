@@ -107,7 +107,7 @@ passwordValidator.addRule(rule3, ValidationMessage.error("Both passwords need to
 ```
 
 Starting with version 1.6.0 you can also add more complex rules to the `ObservableRuleBasedValidator`. 
-Instead of defining an `Observable<Boolean>` and a fixed message you can add a `Observable<ValidationMessage>` as rule. If this observable has a value of `null` it is considered to be valid. If this observable contains an actual validation message then it is considered to be invalid and the message is used for the validator. This way you can dynamically use different validation messages based on the actual error.
+Instead of defining an `ObservableValue<Boolean>` and a fixed message you can add a `ObservableValue<ValidationMessage>` as rule. If this observable has a value of `null` it is considered to be valid. If this observable contains an actual validation message then it is considered to be invalid and the message is used for the validator. This way you can dynamically use different validation messages based on the actual error.
 
 ```java
 StringProperty password = new SimpleStringProperty();
