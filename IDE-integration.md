@@ -68,3 +68,9 @@ public class ${NAME} extends AnchorPane implements JavaView<${NAME}ViewModel> {
 #### Using the file templates
 
 To use the file templates right click on the package and choose "New" -> "mvvmFX ViewModel" and "mvvmFX FxmlView" or "mvvmFX JavaView". The dialog will ask for a file name. Here you should only enter the domain specific name without the "-ViewModel" or "-View" suffix. Instead of "HelloWorldViewModel" just enter "HelloWorld" for both the ViewModel and the View. The file template will automatically add the correct suffix for you. 
+
+
+## Eclipse / Netbeans
+
+At the moment we have no special integration for these IDEs. However, we would be very happy to add introductions for file templates like the ones for IntelliJ here. If you are using Eclipse/Netbeans we highly appreciate your contributions. 
+See [#439](https://github.com/sialcasa/mvvmFX/issues/439)), [#175](https://github.com/sialcasa/mvvmFX/issues/175)) and  [#342](https://github.com/sialcasa/mvvmFX/issues/342)
