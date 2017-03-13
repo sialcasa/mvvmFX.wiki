@@ -73,4 +73,4 @@ To use the file templates right click on the package and choose "New" -> "mvvmFX
 ## Eclipse / Netbeans
 
 At the moment we have no special integration for these IDEs. However, we would be very happy to add introductions for file templates like the ones for IntelliJ here. If you are using Eclipse/Netbeans we highly appreciate your contributions. 
-See [#439](https://github.com/sialcasa/mvvmFX/issues/439)), [#175](https://github.com/sialcasa/mvvmFX/issues/175)) and  [#342](https://github.com/sialcasa/mvvmFX/issues/342)
+See [#439](https://github.com/sialcasa/mvvmFX/issues/439), [#175](https://github.com/sialcasa/mvvmFX/issues/175) and  [#342](https://github.com/sialcasa/mvvmFX/issues/342)
