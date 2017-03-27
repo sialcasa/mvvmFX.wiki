@@ -72,7 +72,7 @@ Validator firstnameValidator;
 ...
 Function<String,ValidationMessage> function = input -> {
     if(input == null) {
-        return ValidationMessage.error("May not be null2);
+        return ValidationMessage.error("May not be null2");
     } else if (input.trim().isEmpty()) {
         return ValidationMessage.warning("Should not be empty");
     } else {
