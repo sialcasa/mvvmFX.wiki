@@ -37,6 +37,7 @@ If you've created an application with mvvmFX or know an application that is usin
 * [[Verify Architecture Rules with AOP|AOP_verification]]
 * [[Asynchronous Operations]]
 * [[Lifecycle handling]]
+* [[Deviating FXML location]]
 
 #### Other utilities
 * [[JfxRunner - JUnit tests with JavaFX application thread|JfxRunner]]
