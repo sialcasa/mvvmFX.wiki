@@ -14,3 +14,6 @@ Please be aware that when using **Maven** as build automation tool there are dif
 In this case you have to recreate the directory structure of your packages in your `src/main/resources` directory:
  
 - `src/main/resources/com/mycompany/myapp/MySpecialView.fxml` would be **correct**.
+
+
+If for some reasons these naming conventions cannot be fulfilled you can use the `@FxmlPath` annotation to configure a custom path. See [[Deviating FXML location]] for more informations.
