@@ -112,27 +112,27 @@ public class HelloWorldView implements FxmlView<HelloWorldViewModel>, Initializa
 
 Nun legen wir unsere FXML-Datei an. Wie oben bereits erwähnt müssen dafür bestimmte Konventionen eingehalten werden, damit mvvmFX die Datei findet und laden kann. Als Dateinamen verwenden wir `HelloWorldView.fxml` und legen sie ins gleiche Package wie die View-Datei.
 
-> **Hinweis für Maven:** Maven sieht getrennte Verzeichnisse für Java-Klassen (`src/main/java`) und andere Resourcen (`src/main/resources`) vor. Für Maven gelten FXML-Dateien als eben solche anderen Resourcen und sollten deshalb korrekter Weise auch nicht im src/main/java-Verzeichnis sondern unterhalb des src/main/resources-Verzeichnisses abgelegt werden. Wichtig ist jedoch, dass trotzdem die Konvention eingehalten wird und die FXML-Dateien im gleichen Package liegen, d.h. man muss unterhalb von src/main/resources die Package-Struktur mit Verzeichnissen nachbilden. In unserem Beispiel legen wir die FXML-Dateien deshalb in `src/main/resources/com/example/helloworld/` ab da die View-Klasse den vollqualifizierten Namen `com.example.helloworld.HelloWorldView` trägt. Maven fügt beim Bauen letztlich beide Verzeichnisse wieder zusammen und sorgt damit dafür, dass die FXML-Dateien und die Java-Klassen wieder direkt nebeneinander liegen.
+> **Hinweis für Maven:** Maven sieht getrennte Verzeichnisse für Java-Klassen (`src/main/java`) und andere Resourcen (`src/main/resources`) vor. Für Maven gelten FXML-Dateien als eben solche anderen Resourcen und sollten deshalb korrekter Weise auch nicht im src/main/java-Verzeichnis sondern unterhalb des src/main/resources-Verzeichnisses abgelegt werden. Wichtig ist jedoch, dass trotzdem die Konvention eingehalten wird und die FXML-Dateien im gleichen Package liegen, d.h. man muss unterhalb von `src/main/resources` die Package-Struktur mit Verzeichnissen nachbilden. In unserem Beispiel legen wir die FXML-Dateien deshalb in `src/main/resources/com/example/helloworld/` ab da die View-Klasse den vollqualifizierten Namen `com.example.helloworld.HelloWorldView` trägt. Maven fügt beim Bauen letztlich beide Verzeichnisse wieder zusammen und sorgt damit dafür, dass die FXML-Dateien und die Java-Klassen wieder direkt nebeneinander liegen.
 
 > Alternativ können wir folgende Maven-Konfiguration in der POM.xml Datei ergänzen. Dadurch werden auch FXML-Dateien herangezogen, die unterhalb von `src/main/java` direkt in den Java-Packages liegen:
 
-> ```xml
-<project ...>
-...
-<build>
-  <resources>
-    <resource>
-      <directory>src/main/java</directory>
-      <includes>
-        <include>**/*.fxml</include>
-      </includes>
-    </resource>
-  </resources>
-  ...
-</build>
-...
-</project>
-```
+>```xml
+><project ...>
+>...
+><build>
+>  <resources>
+>    <resource>
+>      <directory>src/main/java</directory>
+>      <includes>
+>        <include>**/*.fxml</include>
+>      </includes>
+>    </resource>
+>  </resources>
+>  ...
+></build>
+>...
+></project>
+>```
 
 
 Die FXML-Datei könnte man nun z.B. mit dem SceneBuilder gestalten oder aber per Hand mit einem XML/Text-Editor. Zunächst wollen wir lediglich ein Label mit dem Text "HelloWorld" platzieren. Diesen Text legen wir in eine VBox, die wir mit einem padding ausstatten. Wichtig ist hier auch, dass per
