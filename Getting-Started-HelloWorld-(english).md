@@ -140,23 +140,23 @@ This means that you have to create the same package/directory structure under
 
 > Alternatively, we can add the following configuration to our POM.xml file. This way we can put our FXML files in the same folder as our java code:
 
-> ```xml
-<project ...>
-...
-<build>
-  <resources>
-    <resource>
-      <directory>src/main/java</directory>
-      <includes>
-        <include>**/*.fxml</include>
-      </includes>
-    </resource>
-  </resources>
-  ...
-</build>
-...
-</project>
-```
+>```xml
+><project ...>
+>...
+><build>
+>  <resources>
+>    <resource>
+>      <directory>src/main/java</directory>
+>      <includes>
+>        <include>**/*.fxml</include>
+>      </includes>
+>    </resource>
+>  </resources>
+>  ...
+></build>
+>...
+></project>
+>```
 
 We could design our FXML file with **SceneBuilder** or by hand with a XML editor.
 At first we add a `Label` with the text "HelloWorld" and put it into a `VBox`.
