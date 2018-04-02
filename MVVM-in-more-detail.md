@@ -14,7 +14,7 @@ For example, when the *View* has a button that is enabled or disabled under some
 
 However, the *ViewModel* does **not** know about any *specific* controls. It doesn't know if there is a button in the *View* nor does it know about any other action controls. It only defines their state, in this case: when an action control is enabled or disabled.
 
-The **ViewModel** contains all UI logic that is needed to define the current state of the UI. Additionally, the *ViewModel* has the responsibility to mediate between the *View* and the *ViewModel*.
+The **ViewModel** contains all UI logic that is needed to define the current state of the UI. Additionally, the *ViewModel* has the responsibility to mediate between the *View* and the *Model*.
 
 #### Model
 
