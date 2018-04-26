@@ -25,7 +25,7 @@ Validators are part of the **ViewModel** layer. Validators are containing the va
 Typically you will have a validator instance for each field in you viewModel resp. each control in your view.
 
 #### ValidationStatus
-Each `Validator` has a `ValidationStatus` object that can be optained with the `Validator.getValidationStatus()` method. The `ValidationStatus` represents the current state of the validation. It has a boolean property `valid` and observable lists for error/warning messages. 
+Each `Validator` has a `ValidationStatus` object that can be obtained with the `Validator.getValidationStatus()` method. The `ValidationStatus` represents the current state of the validation. It has a boolean property `valid` and observable lists for error/warning messages. 
 The `ValidationStatus` object is reactive, which means that it's content will be updated automatically after a (re-)validation was executed. 
 
 The ViewModel should provide the `ValidationStatus` for each validator/field/control to the View. The View can access the status without knowing what valdiator lays behind this status. If the status changes the view can update itself accordingly. 
