@@ -1,7 +1,7 @@
 ## Validation aspects and the problem with existing libraries
 **package:** *de.saxsys.mvvmfx.utils.validation*
 
-Validation is an important issue in most applications. In the JavaFX world there are some libraries available that provide support for validation, for example [ControlsFX](http://controlsfx.bitbucket.org/org/controlsfx/validation/ValidationSupport.html). 
+Validation is an important issue in most applications. In the JavaFX world there are some libraries available that provide support for validation, for example [ControlsFX](https://controlsfx.bitbucket.io/org/controlsfx/validation/ValidationSupport.html). 
 
 Validation consists of two aspects: 
 - validation logic: What conditions does an input value fulfill to be considered "valid"? Under which conditions is a value "invalid"?
@@ -11,7 +11,7 @@ From the point of view of MVVM it is clear where these aspects should be handled
 
 ```java
 ValidationSupport validationSupport = new ValidationSupport();
-validationSupport.addValidators(textField, Validator.createEmptyValidator("Text is required"));
+validationSupport.registerValidators(textField, Validator.createEmptyValidator("Text is required"));
 ```
 
 Using mvvmFX, where should this code be placed? The `textField` is part of the View. But the View shouldn't know the validation logic (`createEmptyValidator`). If we would place this code in the View we couldn't easily test the validation logic. On the other hand if we would put this code in the ViewModel we would introduce a dependency from the ViewModel to the View and to view-specific classes (`TextField`) which again would reduce testability as we would need to run the tests on the JavaFX UI Thread. For this reason we have introduced our own validation support for mvvmFX.
