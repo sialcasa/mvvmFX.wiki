@@ -10,7 +10,7 @@ For example when your view class is `com.mycompany.myapp.MySpecialView.java`.
 - `/com/mycompany/myapp/mySpecialView.fxml` is **wrong** because the first character doesn't match
 - `/MySpecialView.fxml` is **wrong** because it's in the wrong directory.
 
-Please be aware that when using **Maven** as build automation tool there are different directories for Java source code files and other resource files. While java files are located in `src/main/java`, your FXML files are treaded like resource files so they have to be placed into `src/main/resources` directory. 
+Please be aware that when using **Maven** as build automation tool there are different directories for Java source code files and other resource files. While java files are located in `src/main/java`, your FXML files are treated like resource files so they have to be placed into `src/main/resources` directory. 
 In this case you have to recreate the directory structure of your packages in your `src/main/resources` directory:
  
 - `src/main/resources/com/mycompany/myapp/MySpecialView.fxml` would be **correct**.
