@@ -30,15 +30,14 @@ This bundle will be merged with the global resourceBundle (if any) so that a vie
 
 
 ## Use a specific ResourceBundle for an included FXML file.
-When using FXML it is possible to include other FXML files (via `fx:include`). You can define resourceBundle in the `fx:include` tag that will be used when the sub FXML file is loaded.
-
-Beispiel aus [Contacts-Example](https://github.com/sialcasa/mvvmFX/blob/develop/examples/contacts-example/src/main/java/de/saxsys/mvvmfx/examples/contacts/ui/main/MainView.fxml#L10):
+With JavaFX it is possible to define a ResourceBundle when including an FXML file in another FXML file (using `<fx:include ...>`tag). In principle this is also possible with mvvmFX. However, for mvvmFX there is no way to interfere the loading-process of this resourceBundle and therefore there is no support for merging the resourceBundle with the global resourceBundle.
 
 ```xml
 <fx:include source="../menu/MenuView.fxml" resources="menu"/>
-```
+``` 
 
-Again the included resourceBundle will be merged with the global and per-view resourceBundle.
+Additionally, it's not possible to inject such a resourceBundle into the View or ViewModel via `@InjectResourceBundle` (see the next chapter for more details). However, you can still use the normal JavaFX naming-convention to inject the ResourceBundle into the View class by including a field for the ResourceBundle with the name "resources". 
+
 
 ## Injection of ResourceBundles
 Like with standard JavaFX it is possible to inject the ResourceBundle in the "controller" class (in mvvmFX terms the "view" class or "codeBehind"). This is possible with mvvmFX too. 
