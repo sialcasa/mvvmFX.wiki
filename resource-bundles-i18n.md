@@ -30,7 +30,7 @@ This bundle will be merged with the global resourceBundle (if any) so that a vie
 
 
 ## Use a specific ResourceBundle for an included FXML file.
-With JavaFX it is possible to define a ResourceBundle when including an FXML file in another FXML file (using `<fx:include ...>`tag). In principle this is also possible with mvvmFX. However, for mvvmFX there is no way to interfere the loading-process of this resourceBundle and therefore there is no support for merging the resourceBundle with the global resourceBundle.
+With JavaFX it is possible to define a ResourceBundle when including an FXML file in another FXML file (using `<fx:include ...>`tag). In principle this is also possible with mvvmFX. However, for the mvvmFX-framework there is no way to interfere the loading-process of this resourceBundle and therefore there is no support for merging the resourceBundle with the global resourceBundle.
 
 ```xml
 <fx:include source="../menu/MenuView.fxml" resources="menu"/>
