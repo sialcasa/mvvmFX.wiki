@@ -81,7 +81,7 @@ elements and put them together in java code like it was done in the
 old days with Java Swing. The alternative and in most cases the better choice is
 to use FXML, a XML dialect to describe the JavaFX UI.
 
-One of the reasons to use FXML is the realy cool **JavaFX SceneBuilder**. 
+One of the reasons to use FXML is the really cool **JavaFX SceneBuilder**. 
 It is a graphical UI builder which can be used to click FXML files realy fast.
 It is open-source an can be downloaded [here](http://gluonhq.com/labs/scene-builder/).
 
