@@ -1,4 +1,4 @@
-## ModelWrapper (BETA)
+## ModelWrapper
 **package:** *de.saxsys.mvvmfx.utils.mapping*
 
 A helper class that can be used to simplify the mapping between the ViewModel and the Model for use cases where a
