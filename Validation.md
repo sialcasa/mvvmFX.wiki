@@ -212,7 +212,7 @@ public class MyView implements FxmlView<MyViewModel> {
 }
 ```
 
-If you for example need a validation only when an input is entered, you can use the `FunctionBasedValidator`. With this Validator you can implement optional fields, that will be only validated, if the input is entered.
+If you, for example need a validation only when an input is entered, you can use the `FunctionBasedValidator`. With this Validator you can implement optional fields, that will be only validated, if the input is entered.
 
 Example for an validation of an optional e-mail address:
 ```java
