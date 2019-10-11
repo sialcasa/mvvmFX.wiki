@@ -212,6 +212,36 @@ public class MyView implements FxmlView<MyViewModel> {
 }
 ```
 
+If you for example need a validation only when an input is entered, you can use the `FunctionBasedValidator`. With this Validator you can implement optional fields, that will be only validated, if the input is entered.
+
+Example for an validation of an optional e-mail address:
+```java
+public class EMailValidator extends FunctionBasedValidator<String> {
+
+  private static final ResourceBundle RESOURCE_BUNDLE = ResourceBundle.getBundle("bundle");
+  private static final Pattern SIMPLE_EMAIL_REGEX = Pattern
+      .compile("^$|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}");
+
+  private static final Function<String, ValidationMessage> FUNCTION = input -> {
+    if (input == null) {
+      // input can be null
+      return null;
+    } else {
+      if (SIMPLE_EMAIL_REGEX.matcher(input).matches()) {
+        // input is empty or valide
+        return null;
+      } else {
+        return ValidationMessage.error(RESOURCE_BUNDLE.getString("validation.error.email"));
+      }
+    }
+  };
+
+  public EMailValidator(ObservableValue<String> source) {
+    super(source, FUNCTION);
+  }
+}
+```
+
 Another example of a cross-field-validation can be seen in the code at: 
 https://github.com/sialcasa/mvvmFX/tree/develop/mvvmfx-validation/src/test/java/de/saxsys/mvvmfx/utils/validation/crossfieldexample
 
