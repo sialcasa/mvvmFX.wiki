@@ -53,7 +53,7 @@ The `FunctionBasedValidator<T>` is used for simple use cases. An instance of thi
 is the type of the observable. There are two "flavours" of the `FunctionBasedValidator`:
 
 ##### Using a Predicate<T>:
-You can provide a `Predicate<T>` and a `ValidationMessage`as parameters. The predicate has to return `true` when the given input value is *valid*, otherwise `false`. When the predicate returns `true` the given validation message will be present in the `ValidationStatus` of this validator. 
+You can provide a `Predicate<T>` and a `ValidationMessage`as parameters. The predicate has to return `true` when the given input value is *valid*, otherwise `false`. When the predicate returns `false` the given validation message will be present in the `ValidationStatus` of this validator. 
 
 ```java
 StringProperty firstname = new SimpleStringProperty();
@@ -86,7 +86,7 @@ firstnameValidator = new FunctionBasedValidator<>(firstname, function);
 
 For more complex validation logic you can use the `ObservableRuleBasedValidator`. This validator is *not* connected with a single field. Instead you can add *Rules* to the validator. A "rule" consists of an observable boolean value and a validation message. When a rule is violated (the observable evaluates to `false`) the given message is present in the validation status.
 
-This way you have the full flexibility of the JavaFX Properties and Data-Binding API to define your rules. You can f.e. define rules that are depended of multiple fields (cross-field-validation). 
+This way you have the full flexibility of the JavaFX Properties and Data-Binding API to define your rules. You can for example define rules that are depended of multiple fields (cross-field-validation). 
 
 You can add multiple rules to the validator. This way it is possible to have more then one validation message to be present in the validation status object when multiple rules aren't fulfilled. 
 
